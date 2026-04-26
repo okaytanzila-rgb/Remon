@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'quality-control');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "AQL", label: "2.5 INSPECTION", showPulse: true },
+  { value: 100, suffix: "%", label: "IN-LINE CHECKS" },
+  { value: 3, suffix: " STAGES", label: "QUALITY GATES" },
+  { value: 99, suffix: "%", label: "DEFECT FREE" },
+];
+
+const breadcrumbs = [
+  { label: "Quality Control" }
+];
+
+const relatedPages = [
+  { href: "/certifications", title: "Certifications", excerpt: "GOTS, GRS, OEKO-TEX, ISO certifications" },
+  { href: "/manufacturing-process", title: "Manufacturing Process", excerpt: "Quality-integrated production workflow" },
+  { href: "/garments-factory", title: "Garments Factory", excerpt: "State-of-the-art production facility" },
+];
+---
+
+<MoneyPageLayout
+  title="Quality Control AQL 2.5 | ISO 9001 | SDF Clothing"
+  metaDescription={entry.data.metaDescription || "AQL 2.5 quality control with ISO 9001 certification. 3-stage inspection, 100% inline checks, 99% defect-free delivery."}
+  canonical="https://sdfltd.com/quality-control"
+  pageType="money"
+  primaryKeyword="quality control"
+  h1="Quality Control"
+  subtitle="AQL 2.5 inspection standard. 3-stage quality gates, 100% inline checks, ISO 9001 certified processes."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

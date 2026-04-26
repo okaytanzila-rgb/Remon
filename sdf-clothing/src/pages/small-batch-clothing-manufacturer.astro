@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'small-batch-clothing-manufacturer');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "100-500", label: "PIECES PER STYLE", showPulse: true },
+  { value: 100, suffix: "%", label: "FLEXIBLE" },
+  { value: 300, suffix: "+", label: "STARTUPS SERVED" },
+  { value: 21, suffix: " DAYS", label: "PRODUCTION TIME" },
+];
+
+const breadcrumbs = [
+  { label: "Small Batch Clothing Manufacturer" }
+];
+
+const relatedPages = [
+  { href: "/low-moq-clothing-manufacturers", title: "Low MOQ", excerpt: "300 pieces minimum order quantity" },
+  { href: "/private-label-clothing-manufacturers", title: "Private Label", excerpt: "Complete brand development" },
+  { href: "/clothing-manufacturers", title: "Scale Up", excerpt: "Transition to full production when ready" },
+];
+---
+
+<MoneyPageLayout
+  title="Small Batch Clothing Manufacturer | 100-500 Pieces | SDF"
+  metaDescription={entry.data.metaDescription || "Small batch clothing manufacturer for 100-500 pieces. Perfect for testing designs and emerging brands. Fast 21-day production."}
+  canonical="https://sdfltd.com/small-batch-clothing-manufacturer"
+  pageType="money"
+  primaryKeyword="small batch clothing manufacturer"
+  h1="Small Batch Clothing Manufacturer"
+  subtitle="100-500 pieces per style. Perfect for testing designs, emerging brands, and market validation."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

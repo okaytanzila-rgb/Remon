@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'sustainable-clothing-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "GOTS", label: "CERTIFIED ORGANIC", showPulse: true },
+  { displayValue: "GRS", label: "RECYCLED STANDARD" },
+  { value: 100, suffix: "%", label: "RENEWABLE ENERGY" },
+  { value: 0, suffix: " DISCHARGE", label: "WATER TREATMENT" },
+];
+
+const breadcrumbs = [
+  { label: "Sustainable Clothing Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/certifications", title: "Certifications", excerpt: "GOTS, GRS, OEKO-TEX, ISO certifications" },
+  { href: "/clothing-manufacturers", title: "Clothing Manufacturing", excerpt: "Full-service sustainable production" },
+  { href: "/private-label-clothing-manufacturers", title: "Private Label", excerpt: "Eco-friendly brand development" },
+];
+---
+
+<MoneyPageLayout
+  title="Sustainable Clothing Manufacturer | GOTS GRS Certified | SDF"
+  metaDescription={entry.data.metaDescription || "Sustainable clothing manufacturer with GOTS and GRS certification. Organic cotton, recycled materials, zero discharge, renewable energy."}
+  canonical="https://sdfltd.com/sustainable-clothing-manufacturers"
+  pageType="money"
+  primaryKeyword="sustainable clothing manufacturers"
+  h1="Sustainable Clothing Manufacturers"
+  subtitle="Certified sustainable manufacturing. GOTS organic, GRS recycled, zero water discharge, 100% renewable energy."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

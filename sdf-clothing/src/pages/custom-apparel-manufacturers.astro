@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'custom-apparel-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "50+", label: "DECORATION OPTIONS", showPulse: true },
+  { value: 100, suffix: "%", label: "CUSTOM BRANDING" },
+  { value: 300, suffix: "+", label: "FABRIC CHOICES" },
+  { value: 14, suffix: " DAYS", label: "SAMPLE TURNAROUND" },
+];
+
+const breadcrumbs = [
+  { label: "Custom Apparel Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/private-label-clothing-manufacturers", title: "Private Label", excerpt: "Complete brand development services" },
+  { href: "/decoration-techniques", title: "Decoration Techniques", excerpt: "Screen print, embroidery, sublimation options" },
+  { href: "/low-moq-clothing-manufacturers", title: "Low MOQ", excerpt: "Start with 300 pieces per style" },
+];
+---
+
+<MoneyPageLayout
+  title="Custom Apparel Manufacturer | Decoration & Branding | SDF"
+  metaDescription={entry.data.metaDescription || "Custom apparel manufacturer with 50+ decoration options. Screen print, embroidery, sublimation. Full branding services."}
+  canonical="https://sdfltd.com/custom-apparel-manufacturers"
+  pageType="money"
+  primaryKeyword="custom apparel manufacturers"
+  h1="Custom Apparel Manufacturers"
+  subtitle="50+ decoration options. Screen print, embroidery, sublimation, patches. Full custom branding capabilities."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

@@ -1,0 +1,302 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Button from '../components/Button.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import StatCard from '../components/StatCard.astro';
+import CTABlock from '../components/CTABlock.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+
+interface HeroStat {
+  value?: number;
+  displayValue?: string;
+  suffix?: string;
+  label: string;
+  showPulse?: boolean;
+}
+
+interface RelatedPage {
+  href: string;
+  title: string;
+  excerpt: string;
+}
+
+interface Props {
+  title: string;
+  metaDescription: string;
+  canonical: string;
+  pageType: string;
+  primaryKeyword: string;
+  h1: string;
+  subtitle: string;
+  heroStats?: HeroStat[];
+  breadcrumbs?: { label: string; href?: string }[];
+  relatedPages?: RelatedPage[];
+  publishDate?: string;
+  lastUpdated?: string;
+}
+
+const {
+  title,
+  metaDescription,
+  canonical,
+  pageType,
+  primaryKeyword,
+  h1,
+  subtitle,
+  heroStats = [],
+  breadcrumbs = [],
+  relatedPages = [],
+  publishDate,
+  lastUpdated,
+} = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      "url": canonical,
+      "name": title,
+      "description": metaDescription,
+      "isPartOf": { "@id": "https://sdfltd.com/#website" },
+      "about": { "@id": "https://sdfltd.com/#organization" },
+      "breadcrumb": { "@id": `${canonical}#breadcrumb` },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sdfltd.com" },
+        ...breadcrumbs.map((b, i) => ({
+          "@type": "ListItem",
+          "position": i + 2,
+          "name": b.label,
+          "item": b.href ? `https://sdfltd.com${b.href}` : canonical
+        }))
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": `${canonical}#service`,
+      "name": h1,
+      "description": metaDescription,
+      "provider": { "@id": "https://sdfltd.com/#organization" },
+      "areaServed": "Worldwide",
+      "url": canonical
+    }
+  ]
+};
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+  schema={schema}
+>
+  <main class="money-page">
+    <Breadcrumbs items={breadcrumbs} />
+    
+    <section class="money-page__hero">
+      <div class="money-page__hero-content">
+        <div class="money-page__badge">SINCE 1998 · BANGLADESH</div>
+        <h1 class="money-page__h1">{h1}<span class="money-page__accent">.</span></h1>
+        <p class="money-page__subtitle">{subtitle}</p>
+        <div class="money-page__cta-group">
+          <Button href="/contact" variant="primary">Request a Quote</Button>
+          <WhatsAppButton variant="primary" />
+          <Button href="/capabilities" variant="secondary">View Capabilities</Button>
+        </div>
+      </div>
+      {heroStats.length > 0 && (
+        <div class="money-page__hero-stats">
+          {heroStats.map(stat => (
+            <StatCard {...stat} />
+          ))}
+        </div>
+      )}
+    </section>
+    
+    <section class="money-page__body">
+      <slot />
+    </section>
+    
+    {relatedPages.length > 0 && (
+      <RelatedPages pages={relatedPages} />
+    )}
+    
+    <CTABlock />
+  </main>
+</BaseLayout>
+
+<style>
+  .money-page {
+    color: var(--color-text);
+  }
+
+  .money-page__hero {
+    display: grid;
+    gap: var(--space-8);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  @media (max-width: 1023px) {
+    .money-page__hero {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .money-page__hero {
+      grid-template-columns: 7fr 5fr;
+      align-items: center;
+      min-height: 60vh;
+    }
+  }
+
+  .money-page__badge {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-6);
+  }
+
+  .money-page__h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .money-page__h1 {
+      font-size: var(--fs-3xl);
+    }
+  }
+
+  .money-page__accent {
+    color: var(--color-accent);
+  }
+
+  .money-page__subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    max-width: 60ch;
+    line-height: 1.5;
+  }
+
+  .money-page__cta-group {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .money-page__hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .money-page__body {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--space-12) var(--gutter);
+  }
+
+  .money-page__body :global(h2) {
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: var(--border-hairline);
+  }
+
+  .money-page__body :global(h3) {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+
+  .money-page__body :global(p) {
+    font-size: var(--fs-base);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+    max-width: 72ch;
+    color: var(--color-text);
+  }
+
+  .money-page__body :global(ul),
+  .money-page__body :global(ol) {
+    margin-bottom: var(--space-4);
+    padding-left: var(--space-6);
+    line-height: 1.7;
+  }
+
+  .money-page__body :global(li) {
+    margin-bottom: var(--space-2);
+  }
+
+  .money-page__body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-6) 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+  }
+
+  .money-page__body :global(th) {
+    text-align: left;
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .money-page__body :global(td) {
+    padding: var(--space-3);
+    border-bottom: var(--border-hairline);
+  }
+
+  .money-page__body :global(tr:nth-child(even) td) {
+    background: var(--color-bg-elevated);
+  }
+
+  .money-page__body :global(strong) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .money-page__body :global(a) {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 4px;
+    transition: color var(--transition-base);
+  }
+
+  .money-page__body :global(a:hover) {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const privateLabelSteps = [
+  'Your Brand',
+  'Our Manufacturing',
+  'Your Custom Branding',
+  'Your Finished Product'
+];
+
+const oemSteps = [
+  'Your Design',
+  'Your Manufacturing',
+  'Your Branding',
+  'Your Finished Product'
+];
+---
+
+<svg 
+  class={`service-comparison ${className}`}
+  viewBox="0 0 600 300" 
+  fill="none" 
+  xmlns="http://www.w3.org/2000/svg"
+  aria-label="Service comparison: Private Label workflow vs OEM workflow"
+  role="img"
+>
+  <text x="300" y="30" text-anchor="middle" fill="currentColor" font-size="14" font-family="var(--font-mono)" font-weight="600">
+    PRIVATE LABEL VS OEM WORKFLOW
+  </text>
+  
+  <g transform="translate(50, 60)">
+    <text x="100" y="0" text-anchor="middle" fill="currentColor" font-size="12" font-family="var(--font-mono)" font-weight="600">
+      PRIVATE LABEL
+    </text>
+    
+    {privateLabelSteps.map((step, i) => (
+      <g class="pl-step">
+        <rect x="25" y={30 + i * 50} width="150" height="35" rx="4" fill="currentColor" opacity="0.1"/>
+        <rect x="25" y={30 + i * 50} width="150" height="35" rx="4" fill="currentColor" opacity="0.05"/>
+        <text x="100" y={52 + i * 50} text-anchor="middle" fill="currentColor" font-size="10" font-family="var(--font-mono)" font-weight="600">
+          {step}
+        </text>
+        {i < privateLabelSteps.length - 1 && (
+          <path d={`M100 ${65 + i * 50} L100 ${80 + i * 50}`} stroke="currentColor" stroke-width="2" opacity="0.3" marker-end="url(#arrow)"/>
+        )}
+      </g>
+    ))}
+  </g>
+  
+  <g transform="translate(350, 60)">
+    <text x="100" y="0" text-anchor="middle" fill="currentColor" font-size="12" font-family="var(--font-mono)" font-weight="600">
+      OEM
+    </text>
+    
+    {oemSteps.map((step, i) => (
+      <g class="oem-step">
+        <rect x="25" y={30 + i * 50} width="150" height="35" rx="4" fill="currentColor" opacity="0.1"/>
+        <rect x="25" y={30 + i * 50} width="150" height="35" rx="4" fill="currentColor" opacity="0.05"/>
+        <text x="100" y={52 + i * 50} text-anchor="middle" fill="currentColor" font-size="10" font-family="var(--font-mono)" font-weight="600">
+          {step}
+        </text>
+        {i < oemSteps.length - 1 && (
+          <path d={`M100 ${65 + i * 50} L100 ${80 + i * 50}`} stroke="currentColor" stroke-width="2" opacity="0.3" marker-end="url(#arrow)"/>
+        )}
+      </g>
+    ))}
+  </g>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="currentColor" opacity="0.3"/>
+    </marker>
+  </defs>
+</svg>
+
+<style>
+  .service-comparison {
+    width: 100%;
+    max-width: 600px;
+    color: var(--color-accent);
+  }
+
+  .pl-step,
+  .oem-step {
+    transition: opacity 0.3s ease;
+  }
+
+  .pl-step:hover,
+  .oem-step:hover {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pl-step,
+    .oem-step {
+      transition: none;
+    }
+  }
+</style>

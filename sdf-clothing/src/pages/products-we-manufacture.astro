@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'products-we-manufacture');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: '30+', label: 'Product Categories' },
+  { displayValue: '50K+', label: 'Monthly Capacity' },
+  { displayValue: '13', label: 'Certifications' },
+  { displayValue: '27+', label: 'Years Experience' }
+];
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Products We Manufacture' }
+];
+
+const relatedPages = [
+  { href: '/fabric-capabilities', title: 'Fabric Capabilities', excerpt: 'Organic cotton, recycled polyester, and performance materials' },
+  { href: '/decoration-techniques', title: 'Decoration Techniques', excerpt: 'Embroidery, screen printing, sublimation, and custom branding' },
+  { href: '/manufacturing-process', title: 'Manufacturing Process', excerpt: 'From sample development to final shipment' }
+];
+---
+
+<MoneyPageLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical="https://sdfltd.com/products-we-manufacture"
+  pageType="pillar"
+  primaryKeyword="products we manufacture"
+  h1="Products We Manufacture"
+  subtitle="Comprehensive clothing manufacturing capabilities from t-shirts to technical outerwear. 30+ product categories with flexible MOQ starting at 300 pieces."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

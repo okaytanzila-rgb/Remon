@@ -1,0 +1,55 @@
+---
+interface Props {
+  question: string;
+  answer: string;
+}
+
+const { question, answer } = Astro.props;
+---
+
+<details class="faq-item">
+  <summary class="faq-question">
+    {question}
+    <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  </summary>
+  <div class="faq-answer">
+    {answer}
+  </div>
+</details>
+
+<style>
+  .faq-item {
+    border-bottom: var(--border-hairline);
+  }
+
+  .faq-question {
+    padding: var(--space-6) 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: 500;
+  }
+
+  .faq-chevron {
+    color: var(--color-accent);
+    transition: transform var(--transition-base);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding-bottom: var(--space-6);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+</style>

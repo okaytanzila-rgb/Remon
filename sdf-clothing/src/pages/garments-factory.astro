@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'garments-factory');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "100K", label: "SQ FT FACILITY", showPulse: true },
+  { value: 1500, suffix: "+", label: "SKILLED WORKERS" },
+  { value: 50000, suffix: "+", label: "MONTHLY CAPACITY" },
+  { value: 42, suffix: " DAYS", label: "PRODUCTION CYCLE" },
+];
+
+const breadcrumbs = [
+  { label: "Garments Factory" }
+];
+
+const relatedPages = [
+  { href: "/manufacturing-process", title: "Manufacturing Process", excerpt: "Complete production workflow and timeline" },
+  { href: "/quality-control", title: "Quality Control", excerpt: "AQL 2.5 inspection standards" },
+  { href: "/garments-manufacturers", title: "Garments Manufacturing", excerpt: "Full-service production services" },
+];
+---
+
+<MoneyPageLayout
+  title="Garments Factory Bangladesh | SDF Clothing Manufacturing"
+  metaDescription={entry.data.metaDescription || "State-of-the-art garments factory in Bangladesh. 100,000 sq ft, 1,500+ workers, 50,000+ monthly capacity, ISO 9001 certified."}
+  canonical="https://sdfltd.com/garments-factory"
+  pageType="money"
+  primaryKeyword="garments factory"
+  h1="Garments Factory"
+  subtitle="Modern manufacturing facility. 100,000 sq ft, 1,500+ skilled workers, vertical integration from fabric to finish."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

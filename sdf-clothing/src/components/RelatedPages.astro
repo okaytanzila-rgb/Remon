@@ -1,0 +1,86 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+interface Page {
+  href: string;
+  title: string;
+  excerpt: string;
+}
+
+interface Props {
+  pages: Page[];
+}
+
+const { pages } = Astro.props;
+---
+
+<section class="related-pages">
+  <div class="related-pages__inner">
+    <SectionHeader number="" label="RELATED" heading="Continue Reading" />
+    <div class="related-pages__grid">
+      {pages.map(page => (
+        <a href={page.href} class="related-pages__card">
+          <h3 class="related-pages__card-title">{page.title}</h3>
+          <p class="related-pages__card-excerpt">{page.excerpt}</p>
+          <span class="related-pages__card-link">Read more →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .related-pages {
+    padding: var(--space-12) var(--gutter);
+    border-top: var(--border-hairline);
+    margin-top: var(--space-12);
+  }
+
+  .related-pages__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .related-pages__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+  }
+
+  .related-pages__card {
+    display: block;
+    padding: var(--space-6);
+    border: var(--border-hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-base), transform var(--transition-base);
+  }
+
+  .related-pages__card:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-2px);
+  }
+
+  .related-pages__card-title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+    color: var(--color-text);
+  }
+
+  .related-pages__card-excerpt {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+  }
+
+  .related-pages__card-link {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+</style>

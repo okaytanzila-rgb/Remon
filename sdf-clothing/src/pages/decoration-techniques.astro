@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'decoration-techniques');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: '8+', label: 'Decoration Types' },
+  { displayValue: 'In-House', label: 'Decoration Facility' },
+  { displayValue: '100%', label: 'Color Matched' },
+  { displayValue: 'Custom', label: 'Branding Options' }
+];
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Decoration Techniques' }
+];
+
+const relatedPages = [
+  { href: '/products-we-manufacture', title: 'Products We Manufacture', excerpt: 'T-shirts, hoodies, jackets, and apparel categories' },
+  { href: '/fabric-capabilities', title: 'Fabric Capabilities', excerpt: 'Organic cotton, recycled polyester, and performance materials' },
+  { href: '/private-label-clothing-manufacturers', title: 'Private Label Manufacturing', excerpt: 'Complete private label clothing production services' }
+];
+---
+
+<MoneyPageLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical="https://sdfltd.com/decoration-techniques"
+  pageType="pillar"
+  primaryKeyword="decoration techniques"
+  h1="Decoration Techniques"
+  subtitle="Embroidery, screen printing, sublimation, heat transfer, and custom branding. In-house decoration facility with color-matched precision."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

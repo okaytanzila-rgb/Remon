@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'low-moq-clothing-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "300", label: "MINIMUM ORDER QTY", showPulse: true },
+  { value: 100, suffix: "%", label: "FLEXIBLE PRODUCTION" },
+  { value: 500, suffix: "+", label: "STARTUPS SERVED" },
+  { value: 14, suffix: " DAYS", label: "SAMPLE TURNAROUND" },
+];
+
+const breadcrumbs = [
+  { label: "Low MOQ Clothing Manufacturer" }
+];
+
+const relatedPages = [
+  { href: "/small-batch-clothing-manufacturer", title: "Small Batch Manufacturing", excerpt: "100-500 piece production for emerging brands" },
+  { href: "/private-label-clothing-manufacturers", title: "Private Label", excerpt: "Complete branding and design support" },
+  { href: "/clothing-manufacturers", title: "Full Manufacturing", excerpt: "Scale up when ready with full production" },
+];
+---
+
+<MoneyPageLayout
+  title="Low MOQ Clothing Manufacturer | 300 Pcs MOQ | SDF Clothing"
+  metaDescription={entry.data.metaDescription || "Low MOQ clothing manufacturer with 300 pieces minimum. Perfect for startups and small brands. Fast sampling, flexible production."}
+  canonical="https://sdfltd.com/low-moq-clothing-manufacturers"
+  pageType="money"
+  primaryKeyword="low MOQ clothing manufacturer"
+  h1="Low MOQ Clothing Manufacturer"
+  subtitle="Start with 300 pieces per style. Scale as you grow. Flexible production for fashion startups and emerging brands."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

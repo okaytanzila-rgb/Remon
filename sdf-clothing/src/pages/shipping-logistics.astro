@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'shipping-logistics');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "FOB", label: "CHITTAGONG", showPulse: true },
+  { value: 53, suffix: "+", label: "COUNTRIES SHIPPED" },
+  { value: 30, suffix: " DAYS", label: "TRANSIT TIME" },
+  { value: 100, suffix: "%", label: "INCOTERMS 2020" },
+];
+
+const breadcrumbs = [
+  { label: "Shipping & Logistics" }
+];
+
+const relatedPages = [
+  { href: "/export-markets", title: "Export Markets", excerpt: "Global shipping destinations" },
+  { href: "/payment-terms", title: "Payment Terms", excerpt: "International payment options" },
+  { href: "/manufacturing-process", title: "Manufacturing Process", excerpt: "Production and delivery timeline" },
+];
+---
+
+<MoneyPageLayout
+  title="Shipping Logistics | FOB Chittagong Incoterms 2020 | SDF"
+  metaDescription={entry.data.metaDescription || "FOB Chittagong shipping with Incoterms 2020 compliance. 53+ countries, 30-day transit, full logistics support."}
+  canonical="https://sdfltd.com/shipping-logistics"
+  pageType="money"
+  primaryKeyword="shipping and logistics"
+  h1="Shipping & Logistics"
+  subtitle="FOB Chittagong, Incoterms 2020 compliant. Shipping to 53+ countries with full logistics support."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

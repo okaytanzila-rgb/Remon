@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'apparel-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "50K+", label: "MONTHLY CAPACITY", showPulse: true },
+  { value: 25, suffix: "+", label: "YEARS EXPERIENCE" },
+  { value: 53, suffix: "+", label: "COUNTRIES SERVED" },
+  { value: 98, suffix: "%", label: "QUALITY RATE" },
+];
+
+const breadcrumbs = [
+  { label: "Apparel Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/clothing-manufacturers", title: "Clothing Manufacturers", excerpt: "Comprehensive apparel manufacturing services" },
+  { href: "/garments-manufacturers", title: "Garments Manufacturers", excerpt: "Large-scale production facility" },
+  { href: "/textile-manufacturers", title: "Textile Manufacturers", excerpt: "Fabric production and sourcing" },
+];
+---
+
+<MoneyPageLayout
+  title="Apparel Manufacturers Bangladesh | SDF Clothing Since 1998"
+  metaDescription={entry.data.metaDescription || "Apparel manufacturer in Bangladesh since 1998. 50,000+ pieces monthly, knit and woven, serving 53+ countries worldwide."}
+  canonical="https://sdfltd.com/apparel-manufacturers"
+  pageType="money"
+  primaryKeyword="apparel manufacturers"
+  h1="Apparel Manufacturers"
+  subtitle="Bangladesh apparel manufacturer with 25+ years experience. Full-service production for global fashion brands."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+import WhatsAppButton from './WhatsAppButton.astro';
+import Button from './Button.astro';
+---
+
+<aside class="mini-cta">
+  <p class="mini-cta__text">{text}</p>
+  <div class="mini-cta__buttons">
+    <Button href="/contact" variant="primary">Request a Quote</Button>
+    <WhatsAppButton variant="mini" />
+  </div>
+</aside>
+
+<style>
+  .mini-cta {
+    max-width: 1280px;
+    margin: var(--space-12) auto;
+    padding: var(--space-8);
+    border: var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .mini-cta__text {
+    font-size: var(--fs-lg);
+    color: var(--color-text);
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 260px;
+  }
+
+  .mini-cta__buttons {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .mini-cta {
+      padding: var(--space-6);
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .mini-cta__buttons {
+      width: 100%;
+    }
+  }
+</style>

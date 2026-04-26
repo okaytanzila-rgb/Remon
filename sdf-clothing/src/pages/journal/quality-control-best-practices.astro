@@ -1,0 +1,33 @@
+---
+import { getEntry } from 'astro:content';
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const entry = await getEntry('pages', 'journal/quality-control-best-practices');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Briefing', href: '/journal' },
+  { label: entry.data.title }
+];
+
+const relatedPages = [
+  { href: '/journal/13-clothing-manufacturer-certifications-verify', title: '13 Clothing Manufacturer Certifications', excerpt: 'Quality, environmental, and social compliance certifications' },
+  { href: '/journal/lead-time-optimization', title: 'Lead Time Optimization', excerpt: 'How to plan your production timeline effectively' },
+  { href: '/journal/quality-control', title: 'Quality Control', excerpt: 'AQL inspection standards and quality assurance processes' }
+];
+---
+
+<BlogPostLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical={`https://sdfltd.com/journal/${entry.slug.replace('journal/', '')}`}
+  h1={entry.data.title}
+  publishDate={entry.data.publishDate?.toISOString() || '2026-04-26'}
+  readingTime={Math.ceil((entry.body?.length || 5000) / 1000)}
+  category={entry.data.category || 'Process'}
+  excerpt={entry.data.metaDescription || 'Read more...'}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</BlogPostLayout>

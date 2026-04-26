@@ -1,0 +1,23 @@
+---
+import { getEntry } from 'astro:content';
+import LegalPageLayout from '../layouts/LegalPageLayout.astro';
+
+const entry = await getEntry('pages', 'privacy');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy Policy' }
+];
+---
+
+<LegalPageLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical="https://sdfltd.com/privacy-policy"
+  h1="Privacy Policy"
+  lastUpdated="2026-04-19"
+  breadcrumbs={breadcrumbs}
+>
+  <Content />
+</LegalPageLayout>

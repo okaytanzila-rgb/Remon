@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+
+const tools = [
+  {
+    title: 'MOQ Calculator',
+    description: 'Calculate recommended minimum order quantities and total budget estimates based on garment type, target retail price, and variants.',
+    href: '/tools/moq-calculator'
+  },
+  {
+    title: 'Lead Time Estimator',
+    description: 'Estimate production timelines including sample development, bulk production, and shipping to your destination country.',
+    href: '/tools/lead-time-estimator'
+  },
+  {
+    title: 'EU Readiness Checker',
+    description: 'Assess your readiness for EU Extended Producer Responsibility (EPR), ESPR, and Digital Product Passport regulations.',
+    href: '/tools/eu-readiness-checker'
+  },
+  {
+    title: 'Price Calculator',
+    description: 'Get estimated FOB price ranges for your garments based on fabric type, garment type, decoration, and quantity.',
+    href: '/tools/price-calculator'
+  }
+];
+
+const title = 'Tools | SDF Clothing';
+const metaDescription = 'Interactive tools for fashion brands: MOQ calculator, lead time estimator, EU readiness checker, and price calculator for clothing manufacturing.';
+const canonical = 'https://sdfltd.com/tools';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      "url": canonical,
+      "name": title,
+      "description": metaDescription,
+      "isPartOf": { "@id": "https://sdfltd.com/#website" },
+      "about": { "@id": "https://sdfltd.com/#organization" },
+      "inLanguage": "en-US"
+    }
+  ]
+};
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+  schema={schema}
+>
+  <main class="tools-index">
+    <section class="tools-index__hero">
+      <h1 class="tools-index__h1">Tools</h1>
+      <p class="tools-index__subtitle">Interactive calculators and checkers to help you plan your clothing manufacturing projects.</p>
+    </section>
+    
+    <section class="tools-index__grid">
+      {tools.map(tool => (
+        <article class="tool-card">
+          <h2 class="tool-card__title">
+            <a href={tool.href}>{tool.title}</a>
+          </h2>
+          <p class="tool-card__description">{tool.description}</p>
+          <a href={tool.href} class="tool-card__link">
+            Try tool →
+          </a>
+        </article>
+      ))}
+    </section>
+    
+    <section class="tools-index__cta">
+      <div class="tools-index__cta-content">
+        <h2 class="tools-index__cta-title">Need Detailed Estimates?</h2>
+        <p class="tools-index__cta-text">Our tools provide estimates. For accurate pricing and detailed project planning, contact our team with your specific requirements.</p>
+        <Button href="/contact" variant="primary">Get Your Free Quote</Button>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .tools-index {
+    color: var(--color-text);
+  }
+
+  .tools-index__hero {
+    text-align: center;
+    padding: var(--space-16) var(--gutter) var(--space-12);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .tools-index__h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .tools-index__h1 {
+      font-size: var(--fs-3xl);
+    }
+  }
+
+  .tools-index__subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .tools-index__grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-12);
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 640px) {
+    .tools-index__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tools-index__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color var(--transition-base);
+  }
+
+  .tool-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .tool-card__title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .tool-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--transition-base);
+  }
+
+  .tool-card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .tool-card__description {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    flex-grow: 1;
+  }
+
+  .tool-card__link {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color var(--transition-base);
+  }
+
+  .tool-card__link:hover {
+    color: #eab308;
+  }
+
+  .tools-index__cta {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-16);
+  }
+
+  .tools-index__cta-content {
+    text-align: center;
+    padding: var(--space-12);
+    background: var(--color-bg-elevated);
+    border-radius: 8px;
+    border: var(--border-hairline);
+  }
+
+  .tools-index__cta-title {
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-4);
+  }
+
+  .tools-index__cta-text {
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+  }
+</style>

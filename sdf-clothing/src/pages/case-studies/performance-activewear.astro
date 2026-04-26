@@ -1,0 +1,37 @@
+---
+import { getEntry } from 'astro:content';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+
+const entry = await getEntry('pages', 'case-studies/performance-activewear');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Case Studies', href: '/case-studies' },
+  { label: entry.data.title.replace('Case Study: ', '') }
+];
+
+const relatedPages = [
+  { href: '/performance-activewear', title: 'Performance Activewear', excerpt: 'Moisture-wicking fabrics, compression garments, and technical apparel' },
+  { href: '/decoration-techniques', title: 'Decoration Techniques', excerpt: 'Sublimation printing, screen printing, and custom branding' },
+  { href: '/shipping-logistics', title: 'Shipping Logistics', excerpt: 'FOB terms, freight options, and US customs documentation' }
+];
+---
+
+<CaseStudyLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical={`https://sdfltd.com/case-studies/${entry.slug.replace('case-studies/', '')}`}
+  h1={entry.data.title}
+  category={entry.data.category || 'Case Study'}
+  units={entry.data.units || 0}
+  moq={entry.data.moq || 300}
+  leadTime={entry.data.leadTime || 45}
+  certifications={entry.data.certifications || []}
+  client={entry.data.client || 'Client'}
+  publishDate={entry.data.publishDate?.toISOString() || '2026-04-26'}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</CaseStudyLayout>

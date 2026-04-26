@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'bulk-clothing-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "50K+", label: "MONTHLY CAPACITY", showPulse: true },
+  { value: 100, suffix: "%", label: "VOLUME DISCOUNTS" },
+  { value: 42, suffix: " DAYS", label: "LEAD TIME" },
+  { value: 98, suffix: "%", label: "ON-TIME DELIVERY" },
+];
+
+const breadcrumbs = [
+  { label: "Bulk Clothing Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/clothing-manufacturers", title: "Clothing Manufacturers", excerpt: "Full-service production at scale" },
+  { href: "/garments-factory", title: "Garments Factory", excerpt: "Large-scale production facility" },
+  { href: "/manufacturing-process", title: "Manufacturing Process", excerpt: "Volume production workflow" },
+];
+---
+
+<MoneyPageLayout
+  title="Bulk Clothing Manufacturer | 50K+ Monthly Capacity | SDF"
+  metaDescription={entry.data.metaDescription || "Bulk clothing manufacturer with 50,000+ monthly capacity. Volume discounts, 42-day lead time, serving enterprise brands."}
+  canonical="https://sdfltd.com/bulk-clothing-manufacturers"
+  pageType="money"
+  primaryKeyword="bulk clothing manufacturers"
+  h1="Bulk Clothing Manufacturers"
+  subtitle="50,000+ pieces monthly capacity. Volume production for enterprise brands with competitive pricing."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

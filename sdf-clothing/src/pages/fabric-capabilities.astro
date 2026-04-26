@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'fabric-capabilities');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: '50+', label: 'Fabric Types' },
+  { displayValue: 'GOTS/GRS', label: 'Certified Materials' },
+  { displayValue: 'Custom', label: 'Fabric Development' },
+  { displayValue: '40+', label: 'Markets Served' }
+];
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Fabric Capabilities' }
+];
+
+const relatedPages = [
+  { href: '/products-we-manufacture', title: 'Products We Manufacture', excerpt: 'T-shirts, hoodies, jackets, and apparel categories' },
+  { href: '/decoration-techniques', title: 'Decoration Techniques', excerpt: 'Embroidery, screen printing, sublimation, and custom branding' },
+  { href: '/sustainable-clothing-manufacturers', title: 'Sustainable Manufacturing', excerpt: 'GOTS organic cotton, GRS recycled polyester, and eco-friendly production' }
+];
+---
+
+<MoneyPageLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical="https://sdfltd.com/fabric-capabilities"
+  pageType="pillar"
+  primaryKeyword="fabric capabilities"
+  h1="Fabric Capabilities"
+  subtitle="GOTS organic cotton, GRS recycled polyester, OEKO-TEX certified materials, and custom fabric development. 50+ fabric types for every application."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

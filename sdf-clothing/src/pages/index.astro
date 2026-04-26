@@ -1,0 +1,1153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import StatCard from '../components/StatCard.astro';
+import CountryCodes from '../components/CountryCodes.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CTABlock from '../components/CTABlock.astro';
+import SchemaOrganization from '../components/SchemaOrganization.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import MiniCTA from '../components/MiniCTA.astro';
+import { yearsPlus } from '../utils/company';
+---
+
+<BaseLayout title="Clothing Manufacturers Bangladesh | SDF Clothing Since 1998" metaDescription="SDF Clothing — clothing manufacturers in Bangladesh since 1998. MOQ 300 pcs. GOTS certified.">
+  <SchemaOrganization />
+
+  <section class="hero h-screen">
+    <div class="container">
+      <div class="grid grid-7-5">
+        <div class="hero-left">
+          <div class="hero-badge mono text-muted">SINCE 1998 · BANGLADESH</div>
+          <h1>Bangladesh Clothing <br/>Manufacturer<span class="text-accent">.</span></h1>
+          <p class="hero-subtitle mono text-muted">Knit. Woven. Accessories. Private label & OEM. Worldwide export.</p>
+          <div class="hero-ctas">
+            <Button href="/contact" variant="primary" isMagnetic>Request a Quote</Button>
+            <WhatsAppButton variant="primary" />
+            <Button href="/capabilities" variant="secondary">View Capabilities</Button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <StatCard displayValue="10M+" label="PIECES DELIVERED" showPulse={true} />
+          <StatCard value={94} suffix="%" label="CLIENT REORDER RATE" />
+          <StatCard value={53} suffix="+" label="COUNTRIES SUPPLIED" />
+          <StatCard value={98} suffix="%" label="ON-TIME DELIVERY" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CountryCodes />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="01" label="Overview" heading="Overview" />
+          <p>SDF Clothing manufactures clothing for global fashion brands from our purpose-built facility in Dhaka, Bangladesh. Since 1998, we have produced over 10,000,000 pieces for brands across 40+ countries. Our production capacity of 50,000+ pieces monthly enables us to serve both startups and established brands.</p>
+          <p>We hold 13 international certifications covering quality, environment, and social compliance. Our GOTS organic cotton certification and GRS recycled polyester certification support sustainable brand claims. Our ISO 9001 certification ensures consistent quality management. Our social compliance certifications (SA8000, BSCI, SEDEX, WRAP) verify ethical production practices.</p>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Founded</td>
+                <td>1998</td>
+                <td>{yearsPlus()} years manufacturing experience</td>
+              </tr>
+              <tr>
+                <td>Capacity</td>
+                <td>50,000+ pcs/month</td>
+                <td>Flexible from 300 to 50,000+ pieces</td>
+              </tr>
+              <tr>
+                <td>Export Markets</td>
+                <td>40+ countries</td>
+                <td>USA, UK, EU, Australia, 16 featured markets</td>
+              </tr>
+              <tr>
+                <td>Certifications</td>
+                <td>13 confirmed</td>
+                <td>Quality, environment, social compliance</td>
+              </tr>
+              <tr>
+                <td>MOQ</td>
+                <td>300 pcs/style</td>
+                <td>100 pcs for complex items like jackets</td>
+              </tr>
+              <tr>
+                <td>Lead Time</td>
+                <td>42-67 days</td>
+                <td>Sample 7-14 days, bulk 30-45 days</td>
+              </tr>
+              <tr>
+                <td>Quality Standard</td>
+                <td>AQL 2.5</td>
+                <td>Inspection at every production stage</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="02" label="Certifications" heading="Certifications" />
+          <p>Our certifications provide verifiable proof of quality, environmental responsibility, and ethical production. These certifications enable credible claims for your brand and ensure compliance with international standards.</p>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Certification</th>
+                <th>Type</th>
+                <th>Scope</th>
+                <th>Relevance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>GOTS</td>
+                <td>Environmental</td>
+                <td>Organic textile production</td>
+                <td>Organic claims, EU market</td>
+              </tr>
+              <tr>
+                <td>GRS</td>
+                <td>Environmental</td>
+                <td>Recycled materials</td>
+                <td>Recycled content claims</td>
+              </tr>
+              <tr>
+                <td>OEKO-TEX Standard 100</td>
+                <td>Environmental</td>
+                <td>Chemical safety</td>
+                <td>REACH compliance, safety</td>
+              </tr>
+              <tr>
+                <td>ISO 9001</td>
+                <td>Quality</td>
+                <td>Quality management</td>
+                <td>Consistent quality</td>
+              </tr>
+              <tr>
+                <td>ISO 14001</td>
+                <td>Environmental</td>
+                <td>Environmental management</td>
+                <td>Sustainability</td>
+              </tr>
+              <tr>
+                <td>SA8000</td>
+                <td>Social</td>
+                <td>Labor practices</td>
+                <td>Ethical sourcing</td>
+              </tr>
+              <tr>
+                <td>BSCI</td>
+                <td>Social</td>
+                <td>Supply chain compliance</td>
+                <td>EU market access</td>
+              </tr>
+              <tr>
+                <td>SEDEX</td>
+                <td>Social</td>
+                <td>Ethical trade</td>
+                <td>Supply chain transparency</td>
+              </tr>
+              <tr>
+                <td>WRAP</td>
+                <td>Social</td>
+                <td>Responsible production</td>
+                <td>Social compliance</td>
+              </tr>
+              <tr>
+                <td>C-TPAT</td>
+                <td>Security</td>
+                <td>Supply chain security</td>
+                <td>US customs clearance</td>
+              </tr>
+              <tr>
+                <td>+3 Additional</td>
+                <td>Industry</td>
+                <td>Various</td>
+                <td>Names pending owner confirmation</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="two-column-prose">
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">Quality & Environment</h3>
+          <p class="mb-4"><strong class="text-accent">GOTS:</strong> Verifies organic textile production from harvesting to finished product. Ensures no harmful chemicals, social compliance, and traceability.</p>
+          <p class="mb-4"><strong class="text-accent">GRS:</strong> Certifies recycled materials with chain-of-custody verification. Enables credible recycled content claims.</p>
+          <p class="mb-4"><strong class="text-accent">OEKO-TEX Standard 100:</strong> Ensures fabrics are free from harmful substances. Meets strict chemical safety standards exceeding REACH requirements.</p>
+          <p class="mb-4"><strong class="text-accent">ISO 9001:</strong> Demonstrates quality management systems, consistent production, and continuous improvement.</p>
+          <p><strong class="text-accent">ISO 14001:</strong> Shows commitment to environmental management, waste reduction, and energy efficiency.</p>
+        </div>
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">Social Compliance</h3>
+          <p class="mb-4"><strong class="text-accent">SA8000:</strong> Verifies fair labor practices, safe working conditions, no child labor, and worker rights.</p>
+          <p class="mb-4"><strong class="text-accent">BSCI:</strong> Ensures social compliance throughout supply chain with regular audits and compliance reporting.</p>
+          <p class="mb-4"><strong class="text-accent">SEDEX:</strong> Provides transparency on ethical trade practices through SMETA audit framework.</p>
+          <p class="mb-4"><strong class="text-accent">WRAP:</strong> Certifies lawful, humane, and ethical manufacturing with global recognition.</p>
+          <p><strong class="text-accent">C-TPAT:</strong> Demonstrates supply chain security and streamlines US customs clearance for USA-bound shipments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="03" label="Services" heading="Private Label & OEM" />
+          <p>We provide both private label and OEM manufacturing services. Private label includes complete design development support. OEM executes your exact designs according to your specifications.</p>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Private Label</th>
+                <th>OEM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Design Support</td>
+                <td>Full in-house design team</td>
+                <td>You provide designs</td>
+              </tr>
+              <tr>
+                <td>Tech Packs</td>
+                <td>We develop from concepts</td>
+                <td>You provide tech packs</td>
+              </tr>
+              <tr>
+                <td>Material Selection</td>
+                <td>We recommend and source</td>
+                <td>You specify materials</td>
+              </tr>
+              <tr>
+                <td>Branding</td>
+                <td>Complete custom branding</td>
+                <td>Your branding applied</td>
+              </tr>
+              <tr>
+                <td>Best For</td>
+                <td>Startups, emerging brands</td>
+                <td>Brands with design teams</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="two-column-prose">
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">Private Label Services</h3>
+          <p class="mb-4"><strong class="text-accent">Design Development:</strong> Our in-house design team develops complete tech packs from your sketches or concepts. Pattern making, grading, sample creation, and fit sessions ensure your vision is executed accurately.</p>
+          <p class="mb-4"><strong class="text-accent">Custom Branding:</strong> We apply custom woven labels, hang tags, packaging, and any other brand identifiers. Our in-house decoration services include embroidery, screen printing, DTF, heat transfer, and sublimation.</p>
+          <p><strong class="text-accent">Flexible MOQ:</strong> 300 pieces per style enables startups to launch without massive inventory commitment while scaling to 50,000+ pieces as your brand grows.</p>
+        </div>
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">OEM Services</h3>
+          <p class="mb-4"><strong class="text-accent">Exact Design Execution:</strong> We follow your provided tech packs precisely, matching specified materials, and maintaining brand consistency across production runs.</p>
+          <p class="mb-4"><strong class="text-accent">Material Sourcing:</strong> We source materials according to your specifications from our network of trusted suppliers, ensuring your material requirements are met without deviation.</p>
+          <p><strong class="text-accent">Scale Production Efficiently:</strong> Our capacity of 50,000+ pieces monthly enables us to scale production as your brand grows without changing manufacturing partners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="04" label="Capacity" heading="Production Capacity" />
+          <p>Our purpose-built manufacturing facility in Dhaka, Bangladesh produces 50,000+ pieces monthly with flexible order sizes from 300 to 50,000+ pieces. Our multiple production lines enable parallel processing of different orders, improving efficiency and reducing lead times.</p>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Production Metric</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Monthly Capacity</td>
+                <td>50,000+ pieces</td>
+              </tr>
+              <tr>
+                <td>Order Range</td>
+                <td>300 to 50,000+ pieces</td>
+              </tr>
+              <tr>
+                <td>Production Lines</td>
+                <td>Multiple parallel lines</td>
+              </tr>
+              <tr>
+                <td>Sample Development</td>
+                <td>7-14 days</td>
+              </tr>
+              <tr>
+                <td>Bulk Production</td>
+                <td>30-45 days (standard), 45-60 days (complex)</td>
+              </tr>
+              <tr>
+                <td>Quality Inspection</td>
+                <td>2-3 days</td>
+              </tr>
+              <tr>
+                <td>Shipping Preparation</td>
+                <td>3-5 days</td>
+              </tr>
+              <tr>
+                <td>Total Lead Time</td>
+                <td>42-67 days</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-10">
+          <h3 class="mono-small-caps text-muted mb-4">Infrastructure</h3>
+          <p class="mb-4"><strong class="text-accent">Purpose-Built Facility:</strong> Our facility in Baridhara DOHS, Dhaka, Bangladesh, was designed specifically for garment production, optimizing workflow and efficiency.</p>
+          <p class="mb-4"><strong class="text-accent">Modern Equipment:</strong> Cutting department uses modern cutting machines for precision. Sewing department equipped with automated sewing machines for consistency. Finishing department includes equipment for professional finishing.</p>
+          <p class="mb-4"><strong class="text-accent">Quality Control Laboratory:</strong> In-house quality control laboratory enables immediate testing and inspection, maintaining quality standards throughout production.</p>
+          <p><strong class="text-accent">Extended-Shift Capability:</strong> Our facility supports extended production shifts to meet tight deadlines and seasonal demand peaks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="05" label="Sustainability" heading="Sustainable Fabrics" />
+          <p>We offer certified sustainable fabrics that meet the highest environmental and social responsibility standards. Our fabric options enable your brand to make verifiable sustainability claims backed by internationally recognized certifications.</p>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fabric Type</th>
+                <th>Certification</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Organic Cotton</td>
+                <td>GOTS</td>
+                <td>Organic claims, sustainable brands</td>
+              </tr>
+              <tr>
+                <td>Recycled Polyester</td>
+                <td>GRS</td>
+                <td>Circular fashion, recycled content claims</td>
+              </tr>
+              <tr>
+                <td>TENCEL™ Lyocell</td>
+                <td>FSC</td>
+                <td>Premium sustainable positioning</td>
+              </tr>
+              <tr>
+                <td>Bamboo Viscose</td>
+                <td>FSC</td>
+                <td>Soft hand feel, sustainable alternatives</td>
+              </tr>
+              <tr>
+                <td>BCI Cotton</td>
+                <td>BCI</td>
+                <td>Sustainable cotton at scale</td>
+              </tr>
+              <tr>
+                <td>Recycled Cotton</td>
+                <td>GRS</td>
+                <td>Circular economy, waste reduction</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="two-column-prose">
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">Organic & Natural Fabrics</h3>
+          <p class="mb-4"><strong class="text-accent">GOTS Organic Cotton:</strong> Organic cotton grown without synthetic pesticides or fertilizers. GOTS certification ensures organic textile production from harvesting to finished product with social compliance and traceability.</p>
+          <p class="mb-4"><strong class="text-accent">BCI Better Cotton Initiative:</strong> Cotton produced under Better Cotton Initiative standards promoting more sustainable cotton farming practices while supporting farmer livelihoods.</p>
+          <p class="mb-4"><strong class="text-accent">Linen & Hemp Blends:</strong> Natural fibers known for durability and environmental benefits. Lower water usage and natural pest resistance compared to conventional cotton.</p>
+          <p><strong class="text-accent">TENCEL™ Lyocell:</strong> Branded lyocell fiber produced from sustainably sourced wood pulp in closed-loop process. Offers excellent softness, moisture management, and biodegradability.</p>
+        </div>
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">Recycled & Innovative Fabrics</h3>
+          <p class="mb-4"><strong class="text-accent">GRS Recycled Polyester:</strong> Recycled polyester with chain-of-custody verification. Made from recycled plastic bottles or post-industrial waste. Enables credible recycled content claims.</p>
+          <p class="mb-4"><strong class="text-accent">Recycled Cotton:</strong> Recycled cotton from pre-consumer (manufacturing waste) and post-consumer (used garments) sources. Reduces water and chemical usage compared to virgin cotton.</p>
+          <p><strong class="text-accent">Recycled Nylon & Elastane:</strong> Recycled synthetic fibers maintaining performance characteristics while reducing environmental impact. Essential for performance wear requiring stretch and durability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MiniCTA text="Ready for sustainable, certified sourcing?" />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="06" label="USA Market" heading="USA Market" />
+          <p>For USA brands, we offer C-TPAT certification advantages that streamline US customs clearance and reduce inspection times. Our C-TPAT certification demonstrates supply chain security and enables end-to-end US customs documentation handling.</p>
+        </div>
+      </div>
+      <div class="two-column-prose">
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">USA-Specific Services</h3>
+          <p class="mb-4"><strong class="text-accent">C-TPAT Certification:</strong> Customs-Trade Partnership Against Terrorism certification demonstrates supply chain security and provides benefits including reduced inspections, faster processing, and priority processing.</p>
+          <p class="mb-4"><strong class="text-accent">End-to-End Customs Documentation:</strong> We handle complete US customs documentation including commercial invoices, packing lists, certificates of origin, and any required certification documentation.</p>
+          <p class="mb-4"><strong class="text-accent">FOB Chittagong to US Ports:</strong> We ship FOB from Chittagong to US ports including Los Angeles, New York, and other major US ports with efficient logistics and competitive freight rates.</p>
+          <p><strong class="text-accent">Compliance with US Import Requirements:</strong> We ensure compliance with US import requirements including tariff classification, country of origin marking, and any specific US regulations.</p>
+        </div>
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">USA Buyer Considerations</h3>
+          <p class="mb-4"><strong class="text-accent">Customs Clearance:</strong> As a C-TPAT certified manufacturer, SDF Clothing participates in the US Customs and Border Protection program that offers benefits including reduced examinations, faster processing, and front-of-line inspection priority.</p>
+          <p class="mb-4"><strong class="text-accent">Tariff Classification:</strong> Tariff rates vary by product category (HS code), trade agreement status, and current USTR determinations. We provide accurate HS code classification for your products.</p>
+          <p class="mb-4"><strong class="text-accent">USA Labeling Requirements:</strong> We ensure compliance with FTC Care Labeling Rule, FTC fiber content disclosure requirements, and RN number registration for USA-bound garments.</p>
+          <p class="mb-4"><strong class="text-accent">Payment Terms:</strong> Standard terms 30% advance, 70% before shipment via T/T. Letter of credit (L/C) available for established clients with large orders.</p>
+          <p><strong class="text-accent">Lead Time to USA:</strong> Shipping time 14-21 days from Chittagong to US ports. Total lead time from order to US delivery typically 56-88 days including production and customs clearance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="07" label="UK Market" heading="UK Market" />
+          <p>For UK brands, we ensure compliance with the UK Modern Slavery Act 2015. Our social compliance certifications (SA8000, BSCI, SEDEX, WRAP) provide assurance of responsible manufacturing and support your UK Modern Slavery Act statements.</p>
+        </div>
+      </div>
+      <div class="two-column-prose">
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">UK-Specific Services</h3>
+          <p class="mb-4"><strong class="text-accent">UK Modern Slavery Act Compliance:</strong> We ensure compliance with UK Modern Slavery Act 2015 requirements. Our social compliance certifications verify no forced labor, no child labor, fair wages, and safe working conditions.</p>
+          <p class="mb-4"><strong class="text-accent">Ethical Supply Chain Transparency:</strong> We provide documentation and audit reports supporting your UK Modern Slavery Act statements. Supply chain traceability enables transparency claims.</p>
+          <p class="mb-4"><strong class="text-accent">FOB Chittagong to UK Ports:</strong> We ship FOB from Chittagong to UK ports including London, Felixstowe, and other major UK ports with efficient logistics.</p>
+          <p><strong class="text-accent">Compliance with UK Import Requirements:</strong> We ensure compliance with UK import requirements including tariff classification, country of origin marking, and any specific UK regulations post-Brexit.</p>
+        </div>
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">UK Buyer Considerations</h3>
+          <p class="mb-4"><strong class="text-accent">Customs Clearance:</strong> UK customs clearance typically 1-3 days. Post-Brexit requirements include customs declarations and potential VAT collection at import.</p>
+          <p class="mb-4"><strong class="text-accent">Tariff Classification:</strong> Tariff rates vary by product category (HS code), trade agreement status, and current UK trade policy. We provide documentation supporting eligibility for applicable preferences.</p>
+          <p class="mb-4"><strong class="text-accent">Post-Brexit VAT Handling:</strong> We understand post-Brexit VAT requirements including reverse charge mechanisms for B2B transactions and IOSS for direct-to-consumer sales.</p>
+          <p class="mb-4"><strong class="text-accent">UK Sizing Standards:</strong> Production according to UK sizing standards, which differ from US sizing. We provide accurate size charts and can produce according to your UK sizing specifications.</p>
+          <p><strong class="text-accent">Lead Time to UK:</strong> Shipping time 14-21 days from Chittagong to UK ports. Total lead time from order to UK delivery typically 56-88 days including production and customs clearance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="08" label="EU Market" heading="EU Market" />
+          <p>For EU brands, we are fully prepared for EU regulations coming into effect in 2026. Our EU compliance includes Extended Producer Responsibility (EPR), Ecodesign for Sustainable Products Regulation (ESPR), and Digital Product Passport (DPP) implementation.</p>
+        </div>
+      </div>
+      <div class="two-column-prose">
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">EU-Specific Services</h3>
+          <p class="mb-4"><strong class="text-accent">EPR Compliant Production:</strong> Fully compliant reporting systems support your Extended Producer Responsibility obligations in EU countries. Product data reporting, material composition documentation, and compliance documentation provided.</p>
+          <p class="mb-4"><strong class="text-accent">ESPR Compliant Design:</strong> Durability and recyclability standards met through our material selection, production processes, and design practices. Design for disassembly support available.</p>
+          <p class="mb-4"><strong class="text-accent">DPP Implementation:</strong> Complete supply chain traceability implemented to support your Digital Product Passport obligations. Material origin tracking, production process records, and digital product information management provided.</p>
+          <p><strong class="text-accent">REACH and OEKO-TEX Compliance:</strong> Our OEKO-TEX Standard 100 certification ensures our fabrics meet strict chemical safety requirements, exceeding REACH standards.</p>
+        </div>
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">EU Buyer Considerations</h3>
+          <p class="mb-4"><strong class="text-accent">2026 EU Regulations:</strong> EPR, ESPR, and DPP regulations come into effect in 2026. SDF Clothing is fully compliant and ready to support your EU market entry.</p>
+          <p class="mb-4"><strong class="text-accent">Registration Requirements:</strong> Brands must register in each EU country where they sell. We provide documentation to support your EPR registration and reporting.</p>
+          <p class="mb-4"><strong class="text-accent">Customs Clearance:</strong> EU customs clearance typically 2-4 days depending on country. EPR registration and documentation may be required at import.</p>
+          <p class="mb-4"><strong class="text-accent">Country-Level Variations:</strong> We understand country-specific requirements. Germany's LKSG supply chain due diligence law, France's AGEC law, Italy's Made in Italy requirements can be accommodated.</p>
+          <p><strong class="text-accent">Lead Time to EU:</strong> Shipping time 7-14 days from Chittagong to EU ports. Total lead time from order to EU delivery typically 49-81 days including production and customs clearance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MiniCTA text="Prepare for EU 2026 compliance with us." />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="09" label="Australia" heading="Australia Market" />
+          <p>For Australian brands, we provide manufacturing services that meet Australian standards and requirements. Our export experience includes serving Australian brands with reliable production and efficient shipping.</p>
+        </div>
+      </div>
+      <div class="two-column-prose">
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">Australia-Specific Services</h3>
+          <p class="mb-4"><strong class="text-accent">Australian Standards Compliance:</strong> Manufacturing services that meet Australian standards for quality, safety, and labeling requirements.</p>
+          <p class="mb-4"><strong class="text-accent">FOB Chittagong to Australian Ports:</strong> We ship FOB from Chittagong to Australian ports including Sydney, Melbourne, and other major Australian ports with efficient logistics.</p>
+          <p><strong class="text-accent">Compliance with Australian Import Requirements:</strong> We ensure compliance with Australian import requirements including tariff classification, country of origin marking, and any specific Australian regulations.</p>
+        </div>
+        <div>
+          <h3 class="mono-small-caps text-muted mb-4">Australia Buyer Considerations</h3>
+          <p class="mb-4"><strong class="text-accent">Customs Clearance:</strong> Australian customs clearance typically 1-3 days. Biosecurity requirements may apply to certain materials including natural fibers and packaging materials.</p>
+          <p class="mb-4"><strong class="text-accent">Tariff Classification:</strong> Tariff rates vary by product category (HS code), trade agreement status, and current Australian trade policy. We provide documentation supporting eligibility for applicable preferences.</p>
+          <p class="mb-4"><strong class="text-accent">Australian Sizing Standards:</strong> Production according to Australian sizing standards, which align more closely with UK sizing than US sizing. We provide accurate size charts and can convert between sizing systems.</p>
+          <p><strong class="text-accent">Lead Time to Australia:</strong> Shipping time 14-21 days from Chittagong to Australian ports. Total lead time from order to Australian delivery typically 56-88 days including production and customs clearance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="10" label="Why SDF" heading="Why SDF" />
+          <p>When choosing a clothing manufacturing partner, SDF Clothing offers advantages over alternatives including domestic manufacturers, large Bangladesh manufacturers, sourcing platforms, and other Asian manufacturers.</p>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>SDF (Bangladesh)</th>
+                <th>Domestic Manufacturers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cost</td>
+                <td>Competitive manufacturing costs advantaged by Bangladesh's cost structure and preferential trade access</td>
+                <td>Higher labor and overhead costs</td>
+              </tr>
+              <tr>
+                <td>Capacity</td>
+                <td>50,000+ pieces monthly</td>
+                <td>Limited capacity, longer lead times</td>
+              </tr>
+              <tr>
+                <td>MOQ</td>
+                <td>300 pieces per style</td>
+                <td>Often 1,000+ pieces per style</td>
+              </tr>
+              <tr>
+                <td>C-TPAT</td>
+                <td>Certified for USA customs</td>
+                <td>Not applicable (domestic)</td>
+              </tr>
+              <tr>
+                <td>Certifications</td>
+                <td>GOTS, GRS, OEKO-TEX, ISO 9001, SA8000, C-TPAT</td>
+                <td>Variable certifications</td>
+              </tr>
+              <tr>
+                <td>Scale</td>
+                <td>Scalable from 300 to 50,000+ pieces</td>
+                <td>Limited scalability</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>SDF</th>
+                <th>Large Bangladesh Manufacturers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MOQ</td>
+                <td>300 pieces per style</td>
+                <td>1,000+ pieces per style</td>
+              </tr>
+              <tr>
+                <td>Communication</td>
+                <td>Direct factory relationship</td>
+                <td>Often through intermediaries</td>
+              </tr>
+              <tr>
+                <td>Flexibility</td>
+                <td>Flexible for startups and mid-size brands</td>
+                <td>Focus on large volume orders</td>
+              </tr>
+              <tr>
+                <td>Service</td>
+                <td>Personalized service, tech pack support</td>
+                <td>Limited design support</td>
+              </tr>
+              <tr>
+                <td>Responsiveness</td>
+                <td>Fast response, dedicated account management</td>
+                <td>Slower response times</td>
+              </tr>
+              <tr>
+                <td>C-TPAT</td>
+                <td>Certified</td>
+                <td><5% of Bangladesh manufacturers certified</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-12">
+          <div class="table-wrapper">
+            <table class="data-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>SDF</th>
+                <th>Sourcing Platforms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Relationship</td>
+                <td>Direct factory partnership</td>
+                <td>Multiple intermediaries</td>
+              </tr>
+              <tr>
+                <td>Quality Control</td>
+                <td>AQL 2.5 at every stage</td>
+                <td>Variable quality standards</td>
+              </tr>
+              <tr>
+                <td>Communication</td>
+                <td>Direct line to production team</td>
+                <td>Platform-mediated communication</td>
+              </tr>
+              <tr>
+                <td>Cost</td>
+                <td>Factory-direct pricing</td>
+                <td>Platform fees added</td>
+              </tr>
+              <tr>
+                <td>Consistency</td>
+                <td>Same factory, consistent quality</td>
+                <td>Different factories per order</td>
+              </tr>
+              <tr>
+                <td>Accountability</td>
+                <td>Direct responsibility for quality</td>
+                <td>Shared responsibility, unclear accountability</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="payment-terms-block">
+    <div class="payment-terms-block__inner">
+      <h3 class="payment-terms-block__heading">Commercial Terms</h3>
+      <ul class="payment-terms-block__list">
+        <li><strong>Payment:</strong> 30% advance, 70% before shipment via T/T</li>
+        <li><strong>L/C:</strong> Available for established clients</li>
+        <li><strong>WorldRemit:</strong> Available for startup clients</li>
+        <li><strong>Currency:</strong> USD (EUR, GBP available)</li>
+        <li><strong>Shipping:</strong> FOB Chittagong unless otherwise agreed</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="11" label="Case Studies" heading="Case Studies" />
+        </div>
+      </div>
+      <div class="grid mt-12">
+        <div class="span-4">
+          <article class="case-study-card">
+            <div class="case-study-card__label mono text-accent">EU · SUSTAINABLE</div>
+            <h3 class="case-study-card__title">GOTS Organic Cotton Hoodies</h3>
+            <p class="case-study-card__excerpt text-muted">A European sustainable fashion brand approached SDF Clothing with a challenging brief: 3,000 premium organic cotton hoodies, GOTS certified throughout the supply chain, delivered FOB Rotterdam within a tight 38-day window.</p>
+            <ul class="case-study-card__results">
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">Delivered 2 days ahead of 38-day schedule</span>
+              </li>
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">Zero rejections at destination QC</span>
+              </li>
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">Client reordered 6,000 pieces in 60 days</span>
+              </li>
+            </ul>
+            <a href="/case-studies/gots-organic-cotton-hoodies" class="case-study-card__link">Read case study →</a>
+          </article>
+        </div>
+        <div class="span-4">
+          <article class="case-study-card">
+            <div class="case-study-card__label mono text-accent">UK · PRIVATE LABEL</div>
+            <h3 class="case-study-card__title">Women's Knitwear Range</h3>
+            <p class="case-study-card__excerpt text-muted">A UK fashion brand sought to launch their debut women's knitwear collection but lacked technical design capabilities. They required complete tech pack development for a 12-style range with 300 pieces MOQ per style.</p>
+            <ul class="case-study-card__results">
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">12 tech packs developed in 9 days</span>
+              </li>
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">First samples approved with zero revisions</span>
+              </li>
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">Brand sold out launch run in 6 weeks</span>
+              </li>
+            </ul>
+            <a href="/case-studies/womens-knitwear-range" class="case-study-card__link">Read case study →</a>
+          </article>
+        </div>
+        <div class="span-4">
+          <article class="case-study-card">
+            <div class="case-study-card__label mono text-accent">USA · ACTIVEWEAR</div>
+            <h3 class="case-study-card__title">Performance Activewear</h3>
+            <p class="case-study-card__excerpt text-muted">A USA performance activewear brand required 15,000 units of moisture-wicking compression garments with all-over sublimation printing for their summer collection launch, with FOB shipping to Los Angeles.</p>
+            <ul class="case-study-card__results">
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">15,000 units delivered FOB Los Angeles in 44 days</span>
+              </li>
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">C-TPAT clearance under 24 hours</span>
+              </li>
+              <li class="case-study-card__result">
+                <span class="case-study-card__result-bullet" aria-hidden="true">→</span>
+                <span class="case-study-card__result-text">Scaled to 40,000 units next season</span>
+              </li>
+            </ul>
+            <a href="/case-studies/performance-activewear" class="case-study-card__link">Read case study →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-10">
+          <SectionHeader number="12" label="FAQ" heading="Frequently Asked Questions" />
+          <details class="faq-item">
+            <summary>What is your MOQ?</summary>
+            <p>Our standard MOQ is 300 pieces per style and color for most garment categories. For complex items like jackets and outerwear, MOQ starts at 100 pieces. This low MOQ structure enables startups to launch without massive inventory commitment while scaling to 50,000+ pieces as your brand grows.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How long does sample production take?</summary>
+            <p>Sample development typically takes 7-14 days depending on the complexity of the design and the number of adjustments needed. We develop samples for your approval, with revisions made until you're completely satisfied with the fit and finish before bulk production begins.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is your bulk production lead time?</summary>
+            <p>Bulk production is 30-45 days for standard garments. Jackets and heavily constructed pieces may take up to 60 days for bulk production. Total lead time from order confirmation to shipping is typically 42-67 days, including sample development, bulk production, quality inspection, and shipping preparation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer private label services?</summary>
+            <p>Yes. We offer full private label services including custom branding, labels, hang tags, and packaging. We also offer OEM manufacturing where you supply the design and we handle production. Our in-house decoration services include embroidery, screen printing, DTF, heat transfer, and sublimation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What product categories do you manufacture?</summary>
+            <p>We manufacture knitwear (t-shirts, hoodies, polo shirts), woven apparel (shirts, trousers, jackets), activewear and sportswear, women's wear, kids wear, uniforms, and sleepwear — 30+ categories in total.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What certifications do you hold?</summary>
+            <p>We hold 13 certifications including GOTS (organic textiles), OEKO-TEX Standard 100, ISO 9001 (quality), ISO 14001 (environmental), SA8000 (social compliance), BSCI, SEDEX, WRAP, GRS (recycled), and C-TPAT. Plus 3 additional industry certifications (names to be added upon owner confirmation).</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is your quality control process?</summary>
+            <p>We implement AQL 2.5 inspection standards across all production. This includes fabric inspection on arrival, inline quality checks during cutting and sewing, pre-production samples, and comprehensive final inspection. Our ISO 9001 certification ensures consistent quality management.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which export markets do you serve?</summary>
+            <p>We ship FOB from Chittagong and Dhaka ports to the USA, UK, EU, Australia, Canada, and 40+ countries worldwide. Our C-TPAT certification streamlines US customs clearance, and we are compliant with UK Modern Slavery Act and EU 2026 regulations.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What are your payment terms?</summary>
+            <p>Standard terms are 30% advance with order confirmation and 70% before shipment via bank transfer (T/T). We can discuss letter of credit (L/C) arrangements for established clients with large orders. We also accept alternative payment methods including WorldRemit for client convenience.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you provide tech pack development services?</summary>
+            <p>Yes. Our in-house design team helps develop complete tech packs from your sketches or concepts. We offer pattern making, grading, sample creation, and fit sessions to ensure your vision is executed accurately in production.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer sustainable fabric options?</summary>
+            <p>Absolutely. We are GOTS certified for organic textile production and GRS certified for recycled content garments. Our sustainable fabric options include GOTS organic cotton, GRS recycled polyester, TENCEL™ Lyocell, bamboo viscose (FSC certified), and other certified sustainable materials. We are also EU 2026 compliant with EPR, ESPR, and DPP requirements.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is your factory capacity?</summary>
+            <p>Our purpose-built manufacturing facility in Dhaka, Bangladesh, produces 50,000+ pieces monthly with flexible order sizes from 300 to 50,000+ pieces. We have multiple production lines and extended-shift production capability to meet your timeline regardless of order size. Our experienced production team ensures consistent quality and on-time delivery.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do you handle EU 2026 regulations?</summary>
+            <p>SDF Clothing is fully prepared for EU 2026 regulations including Extended Producer Responsibility (EPR), Ecodesign for Sustainable Products Regulation (ESPR), and Digital Product Passport (DPP). We provide EPR compliant reporting systems, ESPR compliant design and material selections, and complete supply chain traceability for DPP implementation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is C-TPAT certification and how does it help USA brands?</summary>
+            <p>C-TPAT is Customs-Trade Partnership Against Terrorism certification from US Customs and Border Protection. For SDF's USA clients, our C-TPAT certification streamlines US customs clearance, providing benefits including reduced examination rates, front-of-line inspection priority, and faster processing. Less than 5% of Bangladesh manufacturers hold C-TPAT certification, making it a meaningful differentiator when shipping to USA ports. We handle complete customs documentation for C-TPAT-compliant shipments.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you comply with UK Modern Slavery Act?</summary>
+            <p>Yes. SDF Clothing's social compliance certifications (SA8000, BSCI, SEDEX, WRAP) provide documented evidence of ethical labor practices, fair wages, safe working conditions, and no forced or child labor. We provide audit reports and compliance documentation supporting your UK Modern Slavery Act 2015 statements. UK brands sourcing from SDF can reference our certifications in their annual Modern Slavery statements, with supporting documentation available on request.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-8);
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+  }
+
+  /* Mobile: stacked, full width */
+  .hero-left,
+  .hero-right {
+    grid-column: 1 / -1;
+  }
+
+  /* Tablet and up: 7/5 split but give stats more breathing room */
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: 7fr 5fr;
+      align-items: center;
+      min-height: 85vh;
+    }
+  }
+
+  /* Small desktop: tighter type to prevent overflow */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .hero h1 {
+      font-size: var(--fs-4xl);
+    }
+  }
+
+  /* Standard desktop: full size */
+  @media (min-width: 1280px) {
+    .hero h1 {
+      font-size: var(--fs-5xl);
+    }
+  }
+
+  /* Wide desktop: max out container */
+  @media (min-width: 1440px) {
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+  }
+
+  .hero-badge {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+  }
+  .hero-subtitle {
+    font-size: var(--fs-lg);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+  .hero-ctas {
+    display: flex;
+    gap: var(--space-4);
+  }
+  .faq-item {
+    border-bottom: var(--border-hairline);
+  }
+  .faq-item summary {
+    padding: var(--space-6) 0;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .faq-item[open] summary {
+    margin-bottom: var(--space-6);
+  }
+  .faq-item p {
+    padding-bottom: var(--space-6);
+    color: var(--color-text-muted);
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+  }
+
+  .data-table thead {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .data-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background: var(--color-bg-elevated);
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: var(--space-6) 0;
+  }
+
+  .table-wrapper table {
+    min-width: 640px;
+  }
+
+  @media (max-width: 768px) {
+    .table-wrapper::after {
+      content: "→ swipe to see more";
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-subtle);
+      text-align: right;
+      padding: 4px 0 0;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  .case-study-card {
+    border: var(--border-hairline);
+    padding: var(--space-8);
+    transition: border-color var(--transition-base);
+  }
+
+  .case-study-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .case-study-card__label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+  }
+
+  .case-study-card__title {
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+  }
+
+  .case-study-card__excerpt {
+    font-size: var(--fs-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  .case-study-card__link {
+    font-family: var(--font-mono);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .case-study-card__link:hover {
+    color: var(--color-accent);
+  }
+
+  .case-study-card__results {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    border-top: var(--border-hairline);
+    padding-top: var(--space-4);
+  }
+
+  .case-study-card__result {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+  }
+
+  .case-study-card__result-bullet {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+  }
+
+  .case-study-card__result-text {
+    color: var(--color-text-muted);
+  }
+
+  .payment-terms-block {
+    padding: var(--space-12) var(--gutter);
+    background: var(--color-bg-elevated);
+    border-top: var(--border-hairline);
+    border-bottom: var(--border-hairline);
+  }
+
+  .payment-terms-block__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .payment-terms-block__heading {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .payment-terms-block__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .payment-terms-block__list li {
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    line-height: 1.5;
+  }
+
+  .payment-terms-block__list strong {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .mono-small-caps {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .mb-4 {
+    margin-bottom: var(--space-4);
+  }
+
+  .mt-12 {
+    margin-top: var(--space-12);
+  }
+
+  .offset-2 {
+    grid-column-start: 7;
+  }
+
+  .text-accent {
+    color: var(--color-accent);
+  }
+
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .two-column-prose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+  }
+
+  @media (max-width: 768px) {
+    .two-column-prose {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+</style>
+
+<script>
+  import { initCountUp } from '../scripts/countUp';
+  import { initMagneticButtons } from '../scripts/magneticButton';
+  import { initRevealOnScroll } from '../scripts/revealOnScroll';
+
+  document.addEventListener('astro:page-load', () => {
+    initCountUp();
+    initMagneticButtons();
+    initRevealOnScroll();
+  });
+</script>

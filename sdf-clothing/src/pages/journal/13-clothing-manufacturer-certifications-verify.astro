@@ -1,0 +1,33 @@
+---
+import { getEntry } from 'astro:content';
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+const entry = await getEntry('pages', 'journal/13-clothing-manufacturer-certifications-verify');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Briefing', href: '/journal' },
+  { label: entry.data.title }
+];
+
+const relatedPages = [
+  { href: '/journal/eu-epr-explained-2026', title: 'EU EPR Explained for Fashion Brands 2026', excerpt: 'Requirements, obligations, and how to prepare for EU regulations' },
+  { href: '/journal/quality-control-best-practices', title: 'Quality Control Best Practices', excerpt: 'AQL inspection standards and ensuring consistent quality' },
+  { href: '/journal/sustainable-materials-guide', title: 'Sustainable Materials Guide', excerpt: 'Organic fabrics, recycled materials, and sustainable options' }
+];
+---
+
+<BlogPostLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical={`https://sdfltd.com/journal/${entry.slug.replace('journal/', '')}`}
+  h1={entry.data.title}
+  publishDate={entry.data.publishDate?.toISOString() || '2026-04-26'}
+  readingTime={Math.ceil((entry.body?.length || 5000) / 1000)}
+  category={entry.data.category || 'Reference'}
+  excerpt={entry.data.metaDescription || 'Read more...'}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</BlogPostLayout>

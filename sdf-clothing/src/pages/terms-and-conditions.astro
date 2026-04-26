@@ -1,0 +1,23 @@
+---
+import { getEntry } from 'astro:content';
+import LegalPageLayout from '../layouts/LegalPageLayout.astro';
+
+const entry = await getEntry('pages', 'terms-and-conditions');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Terms and Conditions' }
+];
+---
+
+<LegalPageLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical="https://sdfltd.com/terms-and-conditions"
+  h1="Terms and Conditions"
+  lastUpdated="2026-04-19"
+  breadcrumbs={breadcrumbs}
+>
+  <Content />
+</LegalPageLayout>

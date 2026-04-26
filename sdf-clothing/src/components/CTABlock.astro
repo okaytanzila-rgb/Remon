@@ -1,0 +1,47 @@
+---
+import Button from './Button.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<div class="cta-block bg-elevated">
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="text-center">Ready?</h2>
+      <p class="text-center text-muted">Let's discuss your manufacturing needs.</p>
+      <div class="cta-buttons text-center mt-8">
+        <Button href="/contact" variant="primary">Request a Quote</Button>
+        <WhatsAppButton variant="primary" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cta-block {
+    padding: var(--space-20) 0;
+  }
+
+  .cta-content h2 {
+    font-size: var(--fs-4xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .cta-content p {
+    font-size: var(--fs-lg);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .cta-buttons {
+      flex-direction: column;
+    }
+  }
+</style>

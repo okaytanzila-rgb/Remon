@@ -1,0 +1,310 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'tools/moq-calculator');
+const { Content } = await entry.render();
+
+const title = 'MOQ Calculator | SDF Clothing';
+const metaDescription = 'Free clothing MOQ calculator. Check minimum order quantity requirements. 300 pcs standard, 100 pcs for jackets. Small batch manufacturing for startups.';
+const canonical = 'https://sdfltd.com/tools/moq-calculator';
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+>
+  <main class="tool-page">
+    <section class="tool-page__hero">
+      <h1 class="tool-page__h1">MOQ Calculator</h1>
+      <p class="tool-page__subtitle">Check your order requirements and get recommendations for meeting minimum order quantities.</p>
+    </section>
+    
+    <section class="tool-page__calculator">
+      <div class="tool-calculator">
+        <div class="tool-calculator__form">
+          <div class="tool-calculator__field">
+            <label for="garment-type">Garment Type</label>
+            <select id="garment-type">
+              <option value="tshirt">T-Shirt</option>
+              <option value="hoodie">Hoodie</option>
+              <option value="polo">Polo Shirt</option>
+              <option value="shirt">Shirt</option>
+              <option value="trousers">Trousers</option>
+              <option value="jacket">Jacket</option>
+              <option value="outerwear">Outerwear</option>
+              <option value="dress">Dress</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="tool-calculator__field">
+            <label for="order-quantity">Order Quantity (pieces)</label>
+            <input type="number" id="order-quantity" min="1" value="300" />
+          </div>
+          
+          <div class="tool-calculator__field">
+            <label for="color-variants">Color Variants</label>
+            <input type="number" id="color-variants" min="1" value="1" />
+          </div>
+          
+          <div class="tool-calculator__field">
+            <label for="size-variants">Size Variants</label>
+            <input type="number" id="size-variants" min="1" value="5" />
+          </div>
+          
+          <button type="button" id="calculate-btn" class="tool-calculator__button">Calculate</button>
+        </div>
+        
+        <div class="tool-calculator__results" id="results">
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Required MOQ</span>
+            <span class="tool-calculator__result-value" id="required-moq">300 pcs</span>
+          </div>
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Status</span>
+            <span class="tool-calculator__result-value" id="moq-status">Meets MOQ</span>
+          </div>
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Total Units</span>
+            <span class="tool-calculator__result-value" id="total-units">300 pcs</span>
+          </div>
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Estimated Budget</span>
+            <span class="tool-calculator__result-value" id="estimated-budget">$3,000 - $6,000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="tool-page__content">
+      <Content />
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  const moqRequirements = {
+    tshirt: 300,
+    hoodie: 300,
+    polo: 300,
+    shirt: 300,
+    trousers: 300,
+    jacket: 100,
+    outerwear: 100,
+    dress: 300,
+    other: 300
+  };
+
+  const priceRanges = {
+    tshirt: { min: 8, max: 15 },
+    hoodie: { min: 15, max: 25 },
+    polo: { min: 10, max: 18 },
+    shirt: { min: 12, max: 22 },
+    trousers: { min: 15, max: 28 },
+    jacket: { min: 25, max: 45 },
+    outerwear: { min: 30, max: 55 },
+    dress: { min: 18, max: 35 },
+    other: { min: 10, max: 20 }
+  };
+
+  const garmentType = document.getElementById('garment-type');
+  const orderQuantity = document.getElementById('order-quantity');
+  const colorVariants = document.getElementById('color-variants');
+  const sizeVariants = document.getElementById('size-variants');
+  const calculateBtn = document.getElementById('calculate-btn');
+  const requiredMoq = document.getElementById('required-moq');
+  const moqStatus = document.getElementById('moq-status');
+  const totalUnits = document.getElementById('total-units');
+  const estimatedBudget = document.getElementById('estimated-budget');
+
+  function calculate() {
+    const type = garmentType.value;
+    const quantity = parseInt(orderQuantity.value) || 0;
+    const colors = parseInt(colorVariants.value) || 1;
+    const sizes = parseInt(sizeVariants.value) || 1;
+    
+    const required = moqRequirements[type];
+    const total = quantity * colors * sizes;
+    const prices = priceRanges[type];
+    const budgetMin = total * prices.min;
+    const budgetMax = total * prices.max;
+    
+    requiredMoq.textContent = `${required} pcs`;
+    totalUnits.textContent = `${total.toLocaleString()} pcs`;
+    estimatedBudget.textContent = `$${budgetMin.toLocaleString()} - $${budgetMax.toLocaleString()}`;
+    
+    if (quantity >= required) {
+      moqStatus.textContent = 'Meets MOQ';
+      moqStatus.style.color = '#22c55e';
+    } else {
+      moqStatus.textContent = `Below MOQ by ${required - quantity} pcs`;
+      moqStatus.style.color = '#ef4444';
+    }
+  }
+
+  calculateBtn.addEventListener('click', calculate);
+  garmentType.addEventListener('change', calculate);
+  orderQuantity.addEventListener('input', calculate);
+  colorVariants.addEventListener('input', calculate);
+  sizeVariants.addEventListener('input', calculate);
+  
+  calculate();
+</script>
+
+<style>
+  .tool-page {
+    color: var(--color-text);
+  }
+
+  .tool-page__hero {
+    text-align: center;
+    padding: var(--space-16) var(--gutter) var(--space-12);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .tool-page__h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .tool-page__h1 {
+      font-size: var(--fs-3xl);
+    }
+  }
+
+  .tool-page__subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .tool-page__calculator {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-12);
+  }
+
+  .tool-calculator {
+    display: grid;
+    gap: var(--space-8);
+    background: var(--color-bg-elevated);
+    padding: var(--space-8);
+    border-radius: 8px;
+    border: var(--border-hairline);
+  }
+
+  @media (min-width: 768px) {
+    .tool-calculator {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .tool-calculator__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .tool-calculator__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .tool-calculator__field label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .tool-calculator__field select,
+  .tool-calculator__field input {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    border-radius: 4px;
+  }
+
+  .tool-calculator__field select:focus,
+  .tool-calculator__field input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .tool-calculator__button {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: none;
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background var(--transition-base);
+  }
+
+  .tool-calculator__button:hover {
+    background: #eab308;
+  }
+
+  .tool-calculator__results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .tool-calculator__result {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: 4px;
+  }
+
+  .tool-calculator__result-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .tool-calculator__result-value {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .tool-page__content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-16);
+  }
+
+  .tool-page__content :global(h2) {
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+  }
+
+  .tool-page__content :global(p) {
+    font-size: var(--fs-base);
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+  }
+</style>

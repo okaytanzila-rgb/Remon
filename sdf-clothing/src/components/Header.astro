@@ -1,0 +1,172 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+---
+
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <Logo />
+      
+      <nav class="nav-desktop">
+        <a href="/capabilities">Capabilities</a>
+        <a href="/services">Services</a>
+        <a href="/journal">Briefing</a>
+        <a href="/news">News</a>
+        <Button href="/contact" variant="secondary">Contact</Button>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-mobile" aria-hidden="true">
+    <a href="/capabilities">Capabilities</a>
+    <a href="/services">Services</a>
+    <a href="/journal">Journal</a>
+    <a href="/news">News</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: transparent;
+    transition: background var(--transition-base);
+  }
+
+  .header.scrolled {
+    background: var(--color-bg);
+    border-bottom: var(--border-hairline);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .nav-desktop a {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color var(--transition-base);
+  }
+
+  .nav-desktop a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transition: width var(--transition-base);
+  }
+
+  .nav-desktop a:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-desktop a:hover::after {
+    width: 100%;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: var(--space-2);
+  }
+
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-bg);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  .nav-mobile a {
+    font-family: var(--font-sans);
+    font-size: var(--fs-2xl);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .nav-mobile[aria-hidden="true"] {
+    display: none;
+  }
+
+  .nav-mobile[aria-hidden="false"] {
+    display: flex;
+  }
+
+  @media (max-width: 768px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: block;
+    }
+
+    .header-inner {
+      height: 64px;
+    }
+
+    .nav-mobile {
+      top: 64px;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('.header');
+  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+  const navMobile = document.querySelector('.nav-mobile');
+
+  // Scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile menu toggle
+  mobileMenuBtn?.addEventListener('click', () => {
+    const isOpen = navMobile.getAttribute('aria-hidden') === 'false';
+    navMobile.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+    mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+  });
+</script>

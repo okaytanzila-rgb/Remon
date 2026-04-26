@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'payment-terms');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "30/70", label: "T/T STANDARD", showPulse: true },
+  { displayValue: "L/C", label: "AT SIGHT" },
+  { displayValue: "USD", label: "EURO GBP" },
+  { value: 100, suffix: "%", label: "SECURE PAYMENTS" },
+];
+
+const breadcrumbs = [
+  { label: "Payment Terms" }
+];
+
+const relatedPages = [
+  { href: "/export-markets", title: "Export Markets", excerpt: "Global trade and market information" },
+  { href: "/shipping-logistics", title: "Shipping & Logistics", excerpt: "FOB terms and delivery options" },
+  { href: "/contact", title: "Contact Us", excerpt: "Discuss payment options for your order" },
+];
+---
+
+<MoneyPageLayout
+  title="Payment Terms | 30/70 T/T L/C WorldRemit | SDF Clothing"
+  metaDescription={entry.data.metaDescription || "Flexible payment terms: 30/70 T/T, L/C at sight, WorldRemit. USD, EUR, GBP accepted. Secure international payments."}
+  canonical="https://sdfltd.com/payment-terms"
+  pageType="money"
+  primaryKeyword="payment terms"
+  h1="Payment Terms"
+  subtitle="30/70 T/T, L/C at sight, WorldRemit. Multiple currencies, secure international transactions."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

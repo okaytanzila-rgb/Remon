@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'tech-pack-support');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "14", label: "DAY SAMPLES", showPulse: true },
+  { value: 100, suffix: "%", label: "SPEC ACCURACY" },
+  { value: 500, suffix: "+", label: "TECH PACKS CREATED" },
+  { value: 0, suffix: " COST", label: "DEVELOPMENT FEE" },
+];
+
+const breadcrumbs = [
+  { label: "Tech Pack Support" }
+];
+
+const relatedPages = [
+  { href: "/private-label-clothing-manufacturers", title: "Private Label", excerpt: "Full design-to-production services" },
+  { href: "/oem-clothing-manufacturers", title: "OEM Manufacturing", excerpt: "Execute your designs at scale" },
+  { href: "/manufacturing-process", title: "Manufacturing Process", excerpt: "From tech pack to delivery" },
+];
+---
+
+<MoneyPageLayout
+  title="Tech Pack Development & Support | SDF Clothing Bangladesh"
+  metaDescription={entry.data.metaDescription || "Professional tech pack development and support. 14-day samples, 100% spec accuracy, free development for orders."}
+  canonical="https://sdfltd.com/tech-pack-support"
+  pageType="money"
+  primaryKeyword="tech pack support"
+  h1="Tech Pack Support"
+  subtitle="Professional tech pack development. 14-day samples, 100% spec accuracy, free with production order."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

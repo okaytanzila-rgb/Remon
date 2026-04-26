@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'certifications');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "GOTS", label: "ORGANIC CERTIFIED", showPulse: true },
+  { displayValue: "GRS", label: "RECYCLED CERTIFIED" },
+  { displayValue: "ISO", label: "9001:2015" },
+  { displayValue: "OEKO", label: "TEX STANDARD" },
+];
+
+const breadcrumbs = [
+  { label: "Certifications" }
+];
+
+const relatedPages = [
+  { href: "/quality-control", title: "Quality Control", excerpt: "AQL 2.5 inspection and quality assurance" },
+  { href: "/sustainable-clothing-manufacturers", title: "Sustainable Manufacturing", excerpt: "Eco-friendly production practices" },
+  { href: "/manufacturing-process", title: "Manufacturing Process", excerpt: "Certified production workflows" },
+];
+---
+
+<MoneyPageLayout
+  title="GOTS GRS OEKO-TEX ISO Certifications | SDF Clothing"
+  metaDescription={entry.data.metaDescription || "Fully certified manufacturer: GOTS organic, GRS recycled, OEKO-TEX, ISO 9001:2015. Compliance for global fashion brands."}
+  canonical="https://sdfltd.com/certifications"
+  pageType="money"
+  primaryKeyword="certifications"
+  h1="Certifications"
+  subtitle="GOTS, GRS, OEKO-TEX, ISO 9001:2015 certified. Full compliance for global markets and sustainable fashion."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

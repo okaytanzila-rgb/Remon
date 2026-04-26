@@ -1,0 +1,277 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import CTABlock from '../components/CTABlock.astro';
+
+interface Props {
+  title: string;
+  metaDescription: string;
+  canonical: string;
+  h1: string;
+  publishDate: string;
+  lastUpdated?: string;
+  readingTime: number;
+  category: string;
+  excerpt: string;
+  breadcrumbs?: { label: string; href?: string }[];
+  relatedPages?: { href: string; title: string; excerpt: string }[];
+}
+
+const {
+  title, metaDescription, canonical, h1,
+  publishDate, lastUpdated, readingTime, category,
+  excerpt, breadcrumbs = [], relatedPages = []
+} = Astro.props;
+
+const formattedDate = new Date(publishDate).toLocaleDateString('en-US', { 
+  year: 'numeric', month: 'long', day: 'numeric' 
+});
+
+const wordCount = Math.ceil(readingTime * 200);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": h1,
+  "description": metaDescription,
+  "image": "https://sdfltd.com/images/og-default.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "SDF Editorial Team",
+    "url": "https://sdfltd.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SDF Clothing",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sdfltd.com/images/logo.webp"
+    }
+  },
+  "datePublished": publishDate,
+  "dateModified": lastUpdated || publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonical
+  },
+  "articleSection": category,
+  "wordCount": wordCount,
+  "inLanguage": "en-US"
+};
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+  schema={schema}
+>
+  <main class="blog-post">
+    <Breadcrumbs items={breadcrumbs} />
+    
+    <article class="blog-post__article">
+      <header class="blog-post__header">
+        <div class="blog-post__category">{category}</div>
+        <h1 class="blog-post__title">{h1}</h1>
+        <p class="blog-post__excerpt">{excerpt}</p>
+        <div class="blog-post__meta">
+          <span class="blog-post__author">SDF Editorial Team</span>
+          <span class="blog-post__separator">·</span>
+          <time datetime={publishDate}>{formattedDate}</time>
+          <span class="blog-post__separator">·</span>
+          <span>{readingTime} min read</span>
+        </div>
+      </header>
+      
+      <div class="blog-post__body">
+        <slot />
+      </div>
+      
+      <div class="blog-post__share">
+        <span class="blog-post__share-label">Share</span>
+        <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(h1)}&url=${encodeURIComponent(canonical)}`} target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" data-copy-url={canonical} class="blog-post__copy-link">Copy link</button>
+      </div>
+    </article>
+    
+    {relatedPages.length > 0 && <RelatedPages pages={relatedPages} />}
+    
+    <CTABlock />
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-copy-url]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.dataset.copyUrl);
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy link', 2000);
+    });
+  });
+</script>
+
+<style>
+  .blog-post {
+    color: var(--color-text);
+  }
+
+  .blog-post__article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+  }
+  
+  .blog-post__header {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-hairline);
+  }
+  
+  .blog-post__category {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+  }
+  
+  .blog-post__title {
+    font-size: var(--fs-3xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .blog-post__title {
+      font-size: var(--fs-2xl);
+    }
+  }
+  
+  .blog-post__excerpt {
+    font-size: var(--fs-lg);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-6);
+  }
+  
+  .blog-post__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  
+  .blog-post__separator {
+    color: var(--color-text-subtle);
+  }
+  
+  .blog-post__body :global(h2) {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    margin-top: var(--space-10);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.02em;
+  }
+  
+  .blog-post__body :global(h3) {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+  
+  .blog-post__body :global(p) {
+    font-size: var(--fs-base);
+    line-height: 1.8;
+    margin-bottom: var(--space-5);
+  }
+  
+  .blog-post__body :global(ul),
+  .blog-post__body :global(ol) {
+    margin-bottom: var(--space-5);
+    padding-left: var(--space-6);
+    line-height: 1.8;
+  }
+  
+  .blog-post__body :global(li) {
+    margin-bottom: var(--space-2);
+  }
+  
+  .blog-post__body :global(blockquote) {
+    border-left: 2px solid var(--color-accent);
+    padding-left: var(--space-4);
+    margin: var(--space-6) 0;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+  
+  .blog-post__body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-6) 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+  }
+  
+  .blog-post__body :global(th),
+  .blog-post__body :global(td) {
+    padding: var(--space-3);
+    border-bottom: var(--border-hairline);
+    text-align: left;
+  }
+  
+  .blog-post__body :global(th) {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+  }
+  
+  .blog-post__share {
+    max-width: 720px;
+    margin: var(--space-12) auto 0;
+    padding: var(--space-6) 0;
+    border-top: var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  .blog-post__share-label {
+    color: var(--color-text-muted);
+  }
+  
+  .blog-post__share a,
+  .blog-post__copy-link {
+    color: var(--color-text);
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    transition: border-color var(--transition-base), color var(--transition-base);
+  }
+  
+  .blog-post__share a:hover,
+  .blog-post__copy-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>

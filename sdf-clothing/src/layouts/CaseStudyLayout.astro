@@ -1,0 +1,264 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import CTABlock from '../components/CTABlock.astro';
+
+interface Props {
+  title: string;
+  metaDescription: string;
+  canonical: string;
+  h1: string;
+  category: string;
+  units: number;
+  moq: number;
+  leadTime: number;
+  certifications: string[];
+  client: string;
+  publishDate: string;
+  breadcrumbs?: { label: string; href?: string }[];
+  relatedPages?: { href: string; title: string; excerpt: string }[];
+}
+
+const {
+  title, metaDescription, canonical, h1,
+  category, units, moq, leadTime, certifications, client,
+  publishDate, breadcrumbs = [], relatedPages = []
+} = Astro.props;
+
+const formattedDate = new Date(publishDate).toLocaleDateString('en-US', { 
+  year: 'numeric', month: 'long', day: 'numeric' 
+});
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": h1,
+  "description": metaDescription,
+  "author": {
+    "@type": "Organization",
+    "name": "SDF Clothing",
+    "url": "https://sdfltd.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SDF Clothing",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sdfltd.com/images/logo.webp"
+    }
+  },
+  "datePublished": publishDate,
+  "dateModified": publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonical
+  },
+  "articleSection": "Case Study",
+  "inLanguage": "en-US"
+};
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+  schema={schema}
+>
+  <main class="case-study">
+    <Breadcrumbs items={breadcrumbs} />
+    
+    <article class="case-study__article">
+      <header class="case-study__header">
+        <div class="case-study__category">{category}</div>
+        <h1 class="case-study__title">{h1}</h1>
+        <div class="case-study__meta">
+          <span class="case-study__client">{client}</span>
+          <span class="case-study__separator">·</span>
+          <time datetime={publishDate}>{formattedDate}</time>
+        </div>
+      </header>
+      
+      <div class="case-study__content">
+        <aside class="case-study__sidebar">
+          <div class="case-study__specs">
+            <h3 class="case-study__specs-title">Project Specs</h3>
+            <div class="case-study__spec">
+              <span class="case-study__spec-label">Units</span>
+              <span class="case-study__spec-value">{units.toLocaleString()}</span>
+            </div>
+            <div class="case-study__spec">
+              <span class="case-study__spec-label">MOQ</span>
+              <span class="case-study__spec-value">{moq} pcs</span>
+            </div>
+            <div class="case-study__spec">
+              <span class="case-study__spec-label">Lead Time</span>
+              <span class="case-study__spec-value">{leadTime} days</span>
+            </div>
+            <div class="case-study__spec">
+              <span class="case-study__spec-label">Certifications</span>
+              <span class="case-study__spec-value">{certifications.join(', ')}</span>
+            </div>
+          </div>
+        </aside>
+        
+        <div class="case-study__body">
+          <slot />
+        </div>
+      </div>
+    </article>
+    
+    {relatedPages.length > 0 && <RelatedPages pages={relatedPages} />}
+    
+    <CTABlock />
+  </main>
+</BaseLayout>
+
+<style>
+  .case-study {
+    color: var(--color-text);
+  }
+
+  .case-study__article {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+  }
+  
+  .case-study__header {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-hairline);
+  }
+  
+  .case-study__category {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+  }
+  
+  .case-study__title {
+    font-size: var(--fs-3xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .case-study__title {
+      font-size: var(--fs-2xl);
+    }
+  }
+  
+  .case-study__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    display: flex;
+    gap: var(--space-2);
+  }
+  
+  .case-study__separator {
+    color: var(--color-text-subtle);
+  }
+  
+  .case-study__content {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 1024px) {
+    .case-study__content {
+      grid-template-columns: 1fr 3fr;
+    }
+  }
+  
+  .case-study__sidebar {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  
+  .case-study__specs {
+    background: var(--color-bg-elevated);
+    padding: var(--space-6);
+    border-radius: 8px;
+    border: var(--border-hairline);
+  }
+  
+  .case-study__specs-title {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+  
+  .case-study__spec {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-3) 0;
+    border-bottom: var(--border-hairline);
+  }
+  
+  .case-study__spec:last-child {
+    border-bottom: none;
+  }
+  
+  .case-study__spec-label {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+  
+  .case-study__spec-value {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+  }
+  
+  .case-study__body :global(h2) {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    margin-top: var(--space-10);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.02em;
+  }
+  
+  .case-study__body :global(h3) {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+  
+  .case-study__body :global(p) {
+    font-size: var(--fs-base);
+    line-height: 1.8;
+    margin-bottom: var(--space-5);
+  }
+  
+  .case-study__body :global(ul),
+  .case-study__body :global(ol) {
+    margin-bottom: var(--space-5);
+    padding-left: var(--space-6);
+    line-height: 1.8;
+  }
+  
+  .case-study__body :global(li) {
+    margin-bottom: var(--space-2);
+  }
+  
+  .case-study__body :global(blockquote) {
+    border-left: 2px solid var(--color-accent);
+    padding-left: var(--space-4);
+    margin: var(--space-6) 0;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'cut-and-sew-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "CMT", label: "SERVICE", showPulse: true },
+  { value: 100, suffix: "%", label: "FABRIC FLEXIBLE" },
+  { value: 50000, suffix: "+", label: "MONTHLY CAPACITY" },
+  { value: 35, suffix: " DAYS", label: "PRODUCTION TIME" },
+];
+
+const breadcrumbs = [
+  { label: "Cut and Sew Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/oem-clothing-manufacturers", title: "OEM Manufacturing", excerpt: "Full production with your materials" },
+  { href: "/clothing-manufacturers", title: "Full Package", excerpt: "Complete manufacturing including fabric" },
+  { href: "/textile-manufacturers", title: "Textile Sourcing", excerpt: "Fabric development and supply" },
+];
+---
+
+<MoneyPageLayout
+  title="Cut and Sew Manufacturer Bangladesh | CMT Service | SDF"
+  metaDescription={entry.data.metaDescription || "Cut and sew manufacturer with CMT service. Use your fabric or ours. 50,000+ monthly capacity, 35-day production."}
+  canonical="https://sdfltd.com/cut-and-sew-manufacturers"
+  pageType="money"
+  primaryKeyword="cut and sew manufacturers"
+  h1="Cut and Sew Manufacturers"
+  subtitle="CMT service: cut, make, trim. Use your fabric or source from us. Flexible production for all apparel types."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

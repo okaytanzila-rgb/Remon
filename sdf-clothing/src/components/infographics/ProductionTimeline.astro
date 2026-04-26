@@ -1,0 +1,79 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const phases = [
+  { name: 'Sample', days: '7-14', width: 15, color: '#ef4444' },
+  { name: 'Material', days: '3-5', width: 8, color: '#f59e0b' },
+  { name: 'Cutting', days: '3-5', width: 8, color: '#f59e0b' },
+  { name: 'Sewing', days: '20-30', width: 35, color: '#22c55e' },
+  { name: 'Finishing', days: '3-5', width: 8, color: '#3b82f6' },
+  { name: 'QC', days: '2-3', width: 6, color: '#8b5cf6' },
+  { name: 'Shipping', days: '3-5', width: 8, color: '#ec4899' }
+];
+---
+
+<svg 
+  class={`production-timeline ${className}`}
+  viewBox="0 0 1000 200" 
+  fill="none" 
+  xmlns="http://www.w3.org/2000/svg"
+  aria-label="Production timeline: Sample 7-14 days, Material 3-5 days, Cutting 3-5 days, Sewing 20-30 days, Finishing 3-5 days, QC 2-3 days, Shipping 3-5 days"
+  role="img"
+>
+  <text x="500" y="30" text-anchor="middle" fill="currentColor" font-size="16" font-family="var(--font-mono)" font-weight="600">
+    PRODUCTION TIMELINE: 42-67 DAYS
+  </text>
+  
+  <g transform="translate(50, 80)">
+    {phases.map((phase, i) => {
+      const x = i * 130;
+      return (
+        <g class="timeline-phase">
+          <rect x={x} y="0" width={phase.width * 3} height="40" rx="4" fill={phase.color} opacity="0.2"/>
+          <rect x={x} y="0" width={phase.width * 3} height="40" rx="4" fill={phase.color} opacity="0.1"/>
+          <text x={x + (phase.width * 3) / 2} y="25" text-anchor="middle" fill="currentColor" font-size="11" font-family="var(--font-mono)" font-weight="600">
+            {phase.name}
+          </text>
+          <text x={x + (phase.width * 3) / 2} y="60" text-anchor="middle" fill="currentColor" font-size="10" font-family="var(--font-mono)" opacity="0.8">
+            {phase.days}d
+          </text>
+          {i < phases.length - 1 && (
+            <path d={`M${x + (phase.width * 3) + 5} 20 L${x + 130 - 5} 20`} stroke="currentColor" stroke-width="1" opacity="0.3" marker-end="url(#arrow)"/>
+          )}
+        </g>
+      );
+    })}
+  </g>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="currentColor" opacity="0.3"/>
+    </marker>
+  </defs>
+</svg>
+
+<style>
+  .production-timeline {
+    width: 100%;
+    max-width: 1000px;
+    color: var(--color-text);
+  }
+
+  .timeline-phase {
+    transition: opacity 0.3s ease;
+  }
+
+  .timeline-phase:hover {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-phase {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,254 @@
+---
+import { LEGAL_NAME, SHORT_NAME, ADDRESS, SOCIAL, FEATURED_MARKETS, FOUNDING_DATE } from '../utils/company';
+
+interface Props {
+  additionalData?: any;
+}
+
+const { additionalData = {} } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ManufacturingBusiness',
+      '@id': 'https://sdfltd.com/#organization',
+      name: SHORT_NAME,
+      legalName: LEGAL_NAME,
+      url: 'https://sdfltd.com/',
+      description: 'Clothing manufacturer based in Bangladesh serving fashion brands across 40+ countries since 1998.',
+      slogan: 'Precision manufacturing for global brands',
+      foundingDate: '1998-08-22',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: ADDRESS.street,
+        addressLocality: ADDRESS.neighborhood,
+        addressRegion: ADDRESS.city,
+        postalCode: ADDRESS.postalCode,
+        addressCountry: ADDRESS.country
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        areaServed: FEATURED_MARKETS.map(m => m.name),
+        availableLanguage: 'English'
+      },
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Certification',
+          name: 'GOTS',
+          url: 'https://www.global-standard.org/'
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Certification',
+          name: 'OEKO-TEX Standard 100',
+          url: 'https://www.oeko-tex.com/'
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Certification',
+          name: 'ISO 9001',
+          url: 'https://www.iso.org/'
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Certification',
+          name: 'SA8000',
+          url: 'https://www.sa-intl.org/'
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Certification',
+          name: 'BSCI',
+          url: 'https://www.amfori.org/'
+        }
+      ],
+      sameAs: Object.values(SOCIAL),
+      knowsAbout: [
+        'clothing manufacturing',
+        'apparel production',
+        'garment manufacturing',
+        'textile manufacturing',
+        'private label manufacturing',
+        'OEM manufacturing',
+        'cut and sew manufacturing',
+        'sustainable clothing manufacturing',
+        'low MOQ manufacturing',
+        'bulk clothing production'
+      ],
+      areaServed: FEATURED_MARKETS.map(m => ({
+        '@type': 'Country',
+        name: m.name
+      })),
+      identifier: [
+        {
+          '@type': 'PropertyValue',
+          name: 'NAICS',
+          value: '315220'
+        }
+      ],
+      naics: '315220'
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://sdfltd.com/#website',
+      url: 'https://sdfltd.com/',
+      name: SHORT_NAME,
+      publisher: {
+        '@id': 'https://sdfltd.com/#organization'
+      },
+      inLanguage: 'en-US'
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://sdfltd.com/#webpage',
+      url: 'https://sdfltd.com/',
+      name: 'Clothing Manufacturers Bangladesh | SDF Clothing Since 1998',
+      description: 'SDF Clothing is a clothing manufacturer based in Bangladesh serving fashion brands across 40+ countries since 1998.',
+      isPartOf: {
+        '@id': 'https://sdfltd.com/#website'
+      },
+      about: {
+        '@id': 'https://sdfltd.com/#organization'
+      },
+      datePublished: '2024-01-01',
+      dateModified: new Date().toISOString().split('T')[0],
+      inLanguage: 'en-US'
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://sdfltd.com/#faq',
+      'mainEntity': [
+        {
+          '@type': 'Question',
+          'name': 'What is your MOQ?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Our standard MOQ is 300 pieces per style and color for most garment categories. For complex items like jackets and outerwear, MOQ starts at 100 pieces. This low MOQ enables startups to launch without massive inventory commitment.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'How long does sample production take?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Sample development typically takes 7-14 days depending on design complexity. We develop samples for your approval with revisions made until you\'re satisfied with fit and finish before bulk production begins.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What is your bulk production lead time?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Bulk production is 30-45 days for standard garments. Jackets and heavily constructed pieces may take up to 60 days. Total lead time from order confirmation to shipping is typically 42-67 days, including sample development, bulk production, quality inspection, and shipping preparation.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Do you offer private label services?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Yes. We provide complete private label manufacturing including design development, tech pack creation, custom branding (woven labels, hang tags, packaging), and decoration services like embroidery, screen printing, DTF, heat transfer, and sublimation.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What product categories do you manufacture?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'We manufacture knitwear (t-shirts, hoodies, polo shirts), woven apparel (shirts, trousers, jackets), activewear and sportswear, women\'s wear, kids wear, uniforms, and sleepwear across 30+ categories. Our fabric specializations include denim, twill, gabardine, jersey, fleece, French terry, and performance fabrics.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What certifications do you hold?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'We hold 13 certifications including GOTS (organic textiles), OEKO-TEX Standard 100, ISO 9001 (quality), ISO 14001 (environmental), SA8000 (social compliance), BSCI, SEDEX, WRAP, GRS (recycled), and C-TPAT for USA customs.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What is your quality control process?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'We implement AQL 2.5 inspection standards across all production stages: fabric inspection on arrival, inline quality checks during cutting and sewing, pre-production samples, and comprehensive final inspection. Our ISO 9001 certification ensures consistent quality management with documented processes and continuous improvement.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Which export markets do you serve?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'We serve brands across 40+ countries with 16 featured markets including USA, UK, Germany, France, Italy, Netherlands, Sweden, Australia, Canada, Russia, Japan, South Korea, UAE, Singapore, Brazil, and South Africa.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What are your payment terms?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Standard terms 30% advance, 70% before shipment via T/T. Letter of credit (L/C) available for established clients with large orders. WorldRemit available for startup clients. Currency in USD with EUR and GBP alternatives.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Do you provide tech pack development services?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Yes. Our in-house design team develops complete tech packs from your sketches or concepts. Pattern making, grading, sample creation, and fit sessions ensure your vision is executed accurately. Tech pack development typically takes 7-14 days.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Do you offer sustainable fabric options?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Yes. We offer GOTS-certified organic cotton, GRS-certified recycled polyester, TENCEL Lyocell, BCI Better Cotton, recycled cotton, and other sustainable options. All fabrics meet OEKO-TEX Standard 100 chemical safety requirements.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What is your factory capacity?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Our purpose-built facility in Dhaka produces 50,000+ pieces monthly with flexible order sizes from 300 to 50,000+ pieces. Multiple production lines enable parallel processing of different orders, improving efficiency and reducing lead times.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'How do you handle EU 2026 regulations?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'We are fully prepared for EU 2026 regulations including Extended Producer Responsibility (EPR), Ecodesign for Sustainable Products Regulation (ESPR), and Digital Product Passport (DPP). We provide material composition documentation, supply chain traceability, and compliance reporting to support your EU market obligations.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'What is C-TPAT certification and how does it help USA brands?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'C-TPAT is Customs-Trade Partnership Against Terrorism certification from US Customs and Border Protection. For SDF\'s USA clients, our C-TPAT certification streamlines US customs clearance, providing reduced examination rates, front-of-line inspection priority, and faster processing. Less than 5% of Bangladesh manufacturers hold C-TPAT certification.'
+          }
+        },
+        {
+          '@type': 'Question',
+          'name': 'Do you comply with UK Modern Slavery Act?',
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': 'Yes. SDF Clothing\'s social compliance certifications (SA8000, BSCI, SEDEX, WRAP) provide documented evidence of ethical labor practices, fair wages, safe working conditions, and no forced or child labor. We provide audit reports and compliance documentation supporting your UK Modern Slavery Act 2015 statements.'
+          }
+        }
+      ]
+    }
+  ]
+};
+
+if (additionalData) {
+  Object.assign(schema, additionalData);
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

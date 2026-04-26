@@ -1,0 +1,83 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const certifications = [
+  { name: 'GOTS', x: 50, y: 50 },
+  { name: 'GRS', x: 150, y: 50 },
+  { name: 'OEKO-TEX', x: 250, y: 50 },
+  { name: 'ISO 9001', x: 350, y: 50 },
+  { name: 'ISO 14001', x: 450, y: 50 },
+  { name: 'BSCI', x: 550, y: 50 },
+  { name: 'SEDEX', x: 650, y: 50 },
+  { name: 'C-TPAT', x: 750, y: 50 },
+  { name: 'WRAP', x: 850, y: 50 },
+  { name: 'LEED', x: 950, y: 50 }
+];
+---
+
+<svg 
+  class={`certification-shield ${className}`}
+  viewBox="0 0 1000 150" 
+  fill="none" 
+  xmlns="http://www.w3.org/2000/svg"
+  aria-label="SDF Clothing certifications: GOTS, GRS, OEKO-TEX, ISO 9001, ISO 14001, BSCI, SEDEX, C-TPAT, WRAP, LEED"
+  role="img"
+>
+  <circle cx="500" cy="75" r="60" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/>
+  
+  {certifications.map((cert, i) => {
+    const angle = (i * 36 - 90) * (Math.PI / 180);
+    const x = 500 + 45 * Math.cos(angle);
+    const y = 75 + 45 * Math.sin(angle);
+    return (
+      <g class="cert-badge" data-cert={cert.name}>
+        <circle cx={x} cy={y} r="15" fill="currentColor" opacity="0.1"/>
+        <text x={x} y={y + 4} text-anchor="middle" fill="currentColor" font-size="8" font-family="var(--font-mono)" opacity="0.8">
+          {cert.name.substring(0, 3)}
+        </text>
+        <title>{cert.name}</title>
+      </g>
+    );
+  })}
+  
+  <text x="500" y="80" text-anchor="middle" fill="currentColor" font-size="12" font-family="var(--font-mono)" font-weight="600">
+    10+ CERTIFICATIONS
+  </text>
+</svg>
+
+<style>
+  .certification-shield {
+    width: 100%;
+    max-width: 1000px;
+    color: var(--color-accent);
+  }
+
+  .cert-badge {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+
+  .cert-badge:hover {
+    opacity: 1;
+  }
+
+  .cert-badge circle {
+    transition: fill 0.3s ease;
+  }
+
+  .cert-badge:hover circle {
+    fill: var(--color-accent);
+    opacity: 0.3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cert-badge,
+    .cert-badge circle {
+      transition: none;
+    }
+  }
+</style>

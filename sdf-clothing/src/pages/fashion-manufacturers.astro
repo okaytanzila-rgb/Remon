@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'fashion-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "25+", label: "YEARS EXPERIENCE", showPulse: true },
+  { value: 50000, suffix: "+", label: "MONTHLY CAPACITY" },
+  { value: 40, suffix: "+", label: "COUNTRIES SERVED" },
+  { value: 98, suffix: "%", label: "ON-TIME DELIVERY" },
+];
+
+const breadcrumbs = [
+  { label: "Fashion Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/clothing-manufacturers", title: "Clothing Manufacturers", excerpt: "Full-service apparel manufacturing for global fashion brands" },
+  { href: "/private-label-clothing-manufacturers", title: "Private Label Manufacturing", excerpt: "Complete design development and custom branding" },
+  { href: "/sustainable-clothing-manufacturers", title: "Sustainable Manufacturing", excerpt: "GOTS and GRS certified eco-friendly production" },
+];
+---
+
+<MoneyPageLayout
+  title="Fashion Manufacturers Bangladesh | Premium Apparel | SDF"
+  metaDescription={entry.data.metaDescription || "Premium fashion manufacturer in Bangladesh since 1998. Sustainable production, low MOQ, serving 40+ countries with knit and woven apparel."}
+  canonical="https://sdfltd.com/fashion-manufacturers"
+  pageType="money"
+  primaryKeyword="fashion manufacturers"
+  h1="Fashion Manufacturers"
+  subtitle="Premium apparel manufacturing for fashion brands. Sustainable, scalable, with design-to-delivery support since 1998."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

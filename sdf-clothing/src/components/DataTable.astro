@@ -1,0 +1,56 @@
+---
+interface Props {
+  headers: string[];
+  rows: string[][];
+}
+
+const { headers, rows } = Astro.props;
+---
+
+<div class="data-table">
+  <table>
+    <thead>
+      <tr>
+        {headers.map((header) => (
+          <th class="mono-small-caps">{header}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          {row.map((cell) => (
+            <td>{cell}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .data-table {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    padding: var(--space-4);
+    text-align: left;
+    border-bottom: var(--border-hairline);
+    font-weight: 500;
+  }
+
+  td {
+    padding: var(--space-4);
+    border-bottom: var(--border-hairline);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+</style>

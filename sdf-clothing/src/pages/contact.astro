@@ -1,0 +1,425 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { FEATURED_MARKETS } from '../utils/company';
+
+const title = 'Contact SDF Clothing | Get Your Free Quote';
+const metaDescription = 'Contact SDF Clothing for clothing manufacturing in Bangladesh. Get a free quote. MOQ 300 pcs. Serving USA, UK, EU, Australia since 1998.';
+const canonical = 'https://sdfltd.com/contact';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      "url": canonical,
+      "name": title,
+      "description": metaDescription,
+      "isPartOf": { "@id": "https://sdfltd.com/#website" },
+      "about": { "@id": "https://sdfltd.com/#organization" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "ContactPage",
+      "name": title,
+      "description": metaDescription,
+      "url": canonical,
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "SDF Clothing Ltd.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "House 125, Road 01",
+          "addressLocality": "Baridhara DOHS",
+          "addressRegion": "Dhaka",
+          "postalCode": "1212",
+          "addressCountry": "BD"
+        }
+      }
+    }
+  ]
+};
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+  schema={schema}
+>
+  <main class="contact-page">
+    <section class="contact-page__hero">
+      <h1 class="contact-page__h1">Contact SDF Clothing</h1>
+      <p class="contact-page__subtitle">Get your free quote. MOQ 300 pieces. Response within 2 business hours.</p>
+    </section>
+    
+    <section class="contact-page__content">
+      <div class="contact-page__form-wrapper">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="name">Full Name <span class="contact-form__required">*</span></label>
+              <input type="text" id="name" name="name" required autocomplete="name" />
+            </div>
+            <div class="contact-form__field">
+              <label for="email">Email <span class="contact-form__required">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+            </div>
+          </div>
+          
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="company">Company / Brand <span class="contact-form__required">*</span></label>
+              <input type="text" id="company" name="company" required autocomplete="organization" />
+            </div>
+            <div class="contact-form__field">
+              <label for="country">Country <span class="contact-form__required">*</span></label>
+              <select id="country" name="country" required>
+                <option value="">Select country</option>
+                {FEATURED_MARKETS.map(market => (
+                  <option value={market.code}>{market.name}</option>
+                ))}
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="inquiry-type">Inquiry Type <span class="contact-form__required">*</span></label>
+              <select id="inquiry-type" name="inquiryType" required>
+                <option value="">Select type</option>
+                <option value="quote">Quote Request</option>
+                <option value="sample">Sample Order</option>
+                <option value="partnership">Partnership</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="contact-form__field">
+              <label for="moq">Estimated MOQ</label>
+              <select id="moq" name="moq">
+                <option value="">Select range</option>
+                <option value="300-500">300-500 pcs</option>
+                <option value="500-1000">500-1,000 pcs</option>
+                <option value="1000-5000">1,000-5,000 pcs</option>
+                <option value="5000+">5,000+ pcs</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="contact-form__field">
+            <label for="message">Message <span class="contact-form__required">*</span></label>
+            <textarea id="message" name="message" required rows="6" minlength="20"></textarea>
+          </div>
+          
+          <div class="contact-form__honeypot" aria-hidden="true">
+            <label for="website">Website (leave blank)</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          
+          <button type="submit" class="contact-form__submit">Send Message</button>
+          
+          <div class="contact-form__success" hidden>
+            Thank you! We'll respond within 2 business hours.
+          </div>
+          <div class="contact-form__error" hidden>
+            Something went wrong. Please try again or use WhatsApp.
+          </div>
+        </form>
+      </div>
+      
+      <div class="contact-page__info">
+        <div class="contact-info">
+          <h2 class="contact-info__title">Contact Information</h2>
+          
+          <div class="contact-info__section">
+            <h3 class="contact-info__heading">Address</h3>
+            <p class="contact-info__text">
+              House 125, Road 01<br />
+              Baridhara DOHS<br />
+              Dhaka-1212, Bangladesh
+            </p>
+            <a 
+              href="https://maps.google.com/?q=House+125+Road+01+Baridhara+DOHS+Dhaka+1212+Bangladesh" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="contact-info__link"
+            >
+              Open in Maps →
+            </a>
+          </div>
+          
+          <div class="contact-info__section">
+            <h3 class="contact-info__heading">Quick Response</h3>
+            <WhatsAppButton variant="primary" />
+            <p class="contact-info__text-small">
+              For fastest response, use WhatsApp. We respond within 2 hours during business days.
+            </p>
+          </div>
+          
+          <div class="contact-info__section">
+            <h3 class="contact-info__heading">Business Hours</h3>
+            <p class="contact-info__text">
+              Sunday – Thursday: 9:00 AM – 6:00 PM (GMT+6)<br />
+              Friday – Saturday: Closed
+            </p>
+            <p class="contact-info__text-small">
+              Off-hours submissions reviewed first thing next business day.
+            </p>
+          </div>
+          
+          <div class="contact-info__section">
+            <h3 class="contact-info__heading">Privacy Notice</h3>
+            <p class="contact-info__text-small">
+              Your information is used solely to respond to your inquiry. We do not share your data with third parties. See our <a href="/privacy" class="contact-info__link">Privacy Policy</a> for details.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const honeypot = form.querySelector('[name="website"]');
+    
+    if (honeypot && honeypot.value) {
+      return;
+    }
+    
+    const name = form.querySelector('[name="name"]').value.trim();
+    const email = form.querySelector('[name="email"]').value.trim();
+    const company = form.querySelector('[name="company"]').value.trim();
+    const country = form.querySelector('[name="country"]').value;
+    const inquiryType = form.querySelector('[name="inquiryType"]').value;
+    const message = form.querySelector('[name="message"]').value.trim();
+    
+    if (!name || !email || !company || !country || !inquiryType || !message) {
+      form.querySelector('.contact-form__error').hidden = false;
+      form.querySelector('.contact-form__error').textContent = 'Please fill in all required fields.';
+      return;
+    }
+    
+    if (message.length < 20) {
+      form.querySelector('.contact-form__error').hidden = false;
+      form.querySelector('.contact-form__error').textContent = 'Message must be at least 20 characters.';
+      return;
+    }
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      form.querySelector('.contact-form__error').hidden = false;
+      form.querySelector('.contact-form__error').textContent = 'Please enter a valid email address.';
+      return;
+    }
+    
+    form.querySelector('.contact-form__success').hidden = false;
+    form.querySelector('.contact-form__error').hidden = true;
+    form.reset();
+  });
+</script>
+
+<style>
+  .contact-page {
+    color: var(--color-text);
+  }
+
+  .contact-page__hero {
+    text-align: center;
+    padding: var(--space-16) var(--gutter) var(--space-12);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .contact-page__h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .contact-page__h1 {
+      font-size: var(--fs-3xl);
+    }
+  }
+
+  .contact-page__subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .contact-page__content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-16);
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 1024px) {
+    .contact-page__content {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .contact-form__row {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .contact-form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .contact-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .contact-form__field label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .contact-form__required {
+    color: #ef4444;
+  }
+
+  .contact-form__field input,
+  .contact-form__field select,
+  .contact-form__field textarea {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    border-radius: 4px;
+    transition: border-color var(--transition-base);
+  }
+
+  .contact-form__field input:focus,
+  .contact-form__field select:focus,
+  .contact-form__field textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .contact-form__field textarea {
+    resize: vertical;
+    min-height: 150px;
+  }
+
+  .contact-form__honeypot {
+    display: none;
+  }
+
+  .contact-form__submit {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: none;
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background var(--transition-base);
+  }
+
+  .contact-form__submit:hover {
+    background: #eab308;
+  }
+
+  .contact-form__success,
+  .contact-form__error {
+    padding: var(--space-4);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+  }
+
+  .contact-form__success {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    border: 1px solid #22c55e;
+  }
+
+  .contact-form__error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid #ef4444;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .contact-info__title {
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-info__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .contact-info__heading {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .contact-info__text {
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .contact-info__text-small {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  .contact-info__link {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-size: var(--fs-sm);
+  }
+
+  .contact-info__link:hover {
+    text-decoration: underline;
+  }
+</style>

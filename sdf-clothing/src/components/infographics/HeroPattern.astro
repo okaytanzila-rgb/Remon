@@ -1,0 +1,42 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg 
+  class={`hero-pattern ${className}`}
+  viewBox="0 0 1200 200" 
+  fill="none" 
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <defs>
+    <pattern id="thread-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M0 50 Q25 25 50 50 T100 50" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.1"/>
+      <path d="M0 30 Q25 55 50 30 T100 30" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.08"/>
+      <path d="M0 70 Q25 45 50 70 T100 70" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#thread-pattern)"/>
+</svg>
+
+<style>
+  .hero-pattern {
+    width: 100%;
+    height: 100%;
+    color: var(--color-accent);
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-pattern {
+      opacity: 0.5;
+    }
+  }
+</style>

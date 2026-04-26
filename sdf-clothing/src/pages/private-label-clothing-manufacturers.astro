@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'private-label-clothing-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "100%", label: "CUSTOM BRANDING", showPulse: true },
+  { value: 500, suffix: "+", label: "BRANDS LAUNCHED" },
+  { value: 300, suffix: "+", label: "FABRIC OPTIONS" },
+  { value: 45, suffix: " DAYS", label: "DESIGN TO DELIVERY" },
+];
+
+const breadcrumbs = [
+  { label: "Private Label Clothing Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/oem-clothing-manufacturers", title: "OEM Manufacturing", excerpt: "Execute your existing designs at scale" },
+  { href: "/custom-apparel-manufacturers", title: "Custom Apparel", excerpt: "Decoration and branding services" },
+  { href: "/low-moq-clothing-manufacturers", title: "Low MOQ", excerpt: "Start with 300 pieces per style" },
+];
+---
+
+<MoneyPageLayout
+  title="Private Label Clothing Manufacturer Bangladesh | SDF"
+  metaDescription={entry.data.metaDescription || "Private label clothing manufacturer with full design-to-delivery support. 500+ brands launched, custom branding, low MOQ from 300 pieces."}
+  canonical="https://sdfltd.com/private-label-clothing-manufacturers"
+  pageType="money"
+  primaryKeyword="private label clothing manufacturers"
+  h1="Private Label Clothing Manufacturers"
+  subtitle="Complete private label manufacturing. From concept to delivery with your brand, your way."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

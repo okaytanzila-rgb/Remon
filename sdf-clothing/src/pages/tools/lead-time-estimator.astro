@@ -1,0 +1,299 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'tools/lead-time-estimator');
+const { Content } = await entry.render();
+
+const title = 'Lead Time Estimator | SDF Clothing';
+const metaDescription = 'Estimate production timelines for clothing manufacturing. Sample development, bulk production, and shipping to USA, EU, UK from Bangladesh.';
+const canonical = 'https://sdfltd.com/tools/lead-time-estimator';
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+>
+  <main class="tool-page">
+    <section class="tool-page__hero">
+      <h1 class="tool-page__h1">Lead Time Estimator</h1>
+      <p class="tool-page__subtitle">Estimate production timelines including sample development, bulk production, and shipping to your destination.</p>
+    </section>
+    
+    <section class="tool-page__calculator">
+      <div class="tool-calculator">
+        <div class="tool-calculator__form">
+          <div class="tool-calculator__field">
+            <label for="complexity">Garment Complexity</label>
+            <select id="complexity">
+              <option value="simple">Simple (T-shirts, basic tops)</option>
+              <option value="medium">Medium (Shirts, trousers, hoodies)</option>
+              <option value="complex">Complex (Jackets, outerwear, lined garments)</option>
+            </select>
+          </div>
+          
+          <div class="tool-calculator__field">
+            <label for="quantity">Order Quantity (pieces)</label>
+            <input type="number" id="quantity" min="100" value="1000" />
+          </div>
+          
+          <div class="tool-calculator__field">
+            <label for="destination">Destination Country</label>
+            <select id="destination">
+              <option value="usa-west">USA (West Coast)</option>
+              <option value="usa-east">USA (East Coast)</option>
+              <option value="uk">UK</option>
+              <option value="eu-north">EU (Northern Europe)</option>
+              <option value="eu-south">EU (Southern Europe)</option>
+              <option value="australia">Australia</option>
+            </select>
+          </div>
+          
+          <button type="button" id="calculate-btn" class="tool-calculator__button">Estimate Timeline</button>
+        </div>
+        
+        <div class="tool-calculator__results" id="results">
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Sample Development</span>
+            <span class="tool-calculator__result-value" id="sample-time">7-14 days</span>
+          </div>
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Bulk Production</span>
+            <span class="tool-calculator__result-value" id="production-time">30-45 days</span>
+          </div>
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Shipping</span>
+            <span class="tool-calculator__result-value" id="shipping-time">14-21 days</span>
+          </div>
+          <div class="tool-calculator__result">
+            <span class="tool-calculator__result-label">Total Lead Time</span>
+            <span class="tool-calculator__result-value" id="total-time">51-80 days</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="tool-page__content">
+      <Content />
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  const complexity = document.getElementById('complexity');
+  const quantity = document.getElementById('quantity');
+  const destination = document.getElementById('destination');
+  const calculateBtn = document.getElementById('calculate-btn');
+  const sampleTime = document.getElementById('sample-time');
+  const productionTime = document.getElementById('production-time');
+  const shippingTime = document.getElementById('shipping-time');
+  const totalTime = document.getElementById('total-time');
+
+  const sampleRanges = {
+    simple: [7, 10],
+    medium: [10, 14],
+    complex: [14, 21]
+  };
+
+  const productionRanges = {
+    simple: [25, 35],
+    medium: [30, 45],
+    complex: [40, 60]
+  };
+
+  const shippingRanges = {
+    'usa-west': [14, 17],
+    'usa-east': [17, 21],
+    'uk': [14, 21],
+    'eu-north': [7, 10],
+    'eu-south': [10, 14],
+    'australia': [14, 21]
+  };
+
+  function calculate() {
+    const comp = complexity.value;
+    const qty = parseInt(quantity.value) || 1000;
+    const dest = destination.value;
+    
+    const sample = sampleRanges[comp];
+    const production = productionRanges[comp];
+    const shipping = shippingRanges[dest];
+    
+    const qtyMultiplier = qty > 5000 ? 1.2 : qty > 2000 ? 1.1 : 1;
+    
+    const prodMin = Math.round(production[0] * qtyMultiplier);
+    const prodMax = Math.round(production[1] * qtyMultiplier);
+    
+    const totalMin = sample[0] + prodMin + shipping[0];
+    const totalMax = sample[1] + prodMax + shipping[1];
+    
+    sampleTime.textContent = `${sample[0]}-${sample[1]} days`;
+    productionTime.textContent = `${prodMin}-${prodMax} days`;
+    shippingTime.textContent = `${shipping[0]}-${shipping[1]} days`;
+    totalTime.textContent = `${totalMin}-${totalMax} days`;
+  }
+
+  calculateBtn.addEventListener('click', calculate);
+  complexity.addEventListener('change', calculate);
+  quantity.addEventListener('input', calculate);
+  destination.addEventListener('change', calculate);
+  
+  calculate();
+</script>
+
+<style>
+  .tool-page {
+    color: var(--color-text);
+  }
+
+  .tool-page__hero {
+    text-align: center;
+    padding: var(--space-16) var(--gutter) var(--space-12);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .tool-page__h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .tool-page__h1 {
+      font-size: var(--fs-3xl);
+    }
+  }
+
+  .tool-page__subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .tool-page__calculator {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-12);
+  }
+
+  .tool-calculator {
+    display: grid;
+    gap: var(--space-8);
+    background: var(--color-bg-elevated);
+    padding: var(--space-8);
+    border-radius: 8px;
+    border: var(--border-hairline);
+  }
+
+  @media (min-width: 768px) {
+    .tool-calculator {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .tool-calculator__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .tool-calculator__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .tool-calculator__field label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .tool-calculator__field select,
+  .tool-calculator__field input {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    border-radius: 4px;
+  }
+
+  .tool-calculator__field select:focus,
+  .tool-calculator__field input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .tool-calculator__button {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: none;
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background var(--transition-base);
+  }
+
+  .tool-calculator__button:hover {
+    background: #eab308;
+  }
+
+  .tool-calculator__results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .tool-calculator__result {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: 4px;
+  }
+
+  .tool-calculator__result-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .tool-calculator__result-value {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .tool-page__content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-16);
+  }
+
+  .tool-page__content :global(h2) {
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+  }
+
+  .tool-page__content :global(p) {
+    font-size: var(--fs-base);
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+  }
+</style>

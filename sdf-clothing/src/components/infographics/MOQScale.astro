@@ -1,0 +1,70 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const tiers = [
+  { name: 'Startup', units: '300', x: 50, width: 100 },
+  { name: 'Growth', units: '1,000', x: 200, width: 150 },
+  { name: 'Established', units: '5,000', x: 400, width: 200 },
+  { name: 'Enterprise', units: '50,000', x: 650, width: 250 }
+];
+---
+
+<svg 
+  class={`moq-scale ${className}`}
+  viewBox="0 0 950 200" 
+  fill="none" 
+  xmlns="http://www.w3.org/2000/svg"
+  aria-label="MOQ scale: Startup 300 pieces, Growth 1,000 pieces, Established 5,000 pieces, Enterprise 50,000 pieces"
+  role="img"
+>
+  <text x="475" y="30" text-anchor="middle" fill="currentColor" font-size="14" font-family="var(--font-mono)" font-weight="600">
+    MOQ SCALE BY BUSINESS STAGE
+  </text>
+  
+  <g transform="translate(25, 60)">
+    <line x1="0" y1="80" x2="900" y2="80" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+    
+    {tiers.map((tier, i) => (
+      <g class="moq-tier">
+        <rect x={tier.x} y="0" width={tier.width} height="60" rx="4" fill="currentColor" opacity="0.1"/>
+        <rect x={tier.x} y="0" width={tier.width} height="60" rx="4" fill="currentColor" opacity="0.05"/>
+        <text x={tier.x + tier.width / 2} y="35" text-anchor="middle" fill="currentColor" font-size="12" font-family="var(--font-mono)" font-weight="600">
+          {tier.name}
+        </text>
+        <text x={tier.x + tier.width / 2} y="55" text-anchor="middle" fill="currentColor" font-size="10" font-family="var(--font-mono)" opacity="0.8">
+          {tier.units} pcs
+        </text>
+        <circle cx={tier.x + tier.width / 2} cy="80" r="6" fill="currentColor"/>
+        <text x={tier.x + tier.width / 2} y="100" text-anchor="middle" fill="currentColor" font-size="9" font-family="var(--font-mono)" opacity="0.6">
+          {tier.units}
+        </text>
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style>
+  .moq-scale {
+    width: 100%;
+    max-width: 950px;
+    color: var(--color-accent);
+  }
+
+  .moq-tier {
+    transition: opacity 0.3s ease;
+  }
+
+  .moq-tier:hover {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .moq-tier {
+      transition: none;
+    }
+  }
+</style>

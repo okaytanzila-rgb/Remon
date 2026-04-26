@@ -1,0 +1,206 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTABlock from '../components/CTABlock.astro';
+
+interface Props {
+  title: string;
+  metaDescription: string;
+  canonical: string;
+  h1: string;
+  publishDate: string;
+  location: string;
+  breadcrumbs?: { label: string; href?: string }[];
+}
+
+const {
+  title, metaDescription, canonical, h1,
+  publishDate, location, breadcrumbs = []
+} = Astro.props;
+
+const formattedDate = new Date(publishDate).toLocaleDateString('en-US', { 
+  year: 'numeric', month: 'long', day: 'numeric' 
+});
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": h1,
+  "description": metaDescription,
+  "author": {
+    "@type": "Organization",
+    "name": "SDF Clothing",
+    "url": "https://sdfltd.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SDF Clothing",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sdfltd.com/images/logo.webp"
+    }
+  },
+  "datePublished": publishDate,
+  "dateModified": publishDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonical
+  },
+  "articleSection": "Press Release",
+  "inLanguage": "en-US"
+};
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+  schema={schema}
+>
+  <main class="press-release">
+    <Breadcrumbs items={breadcrumbs} />
+    
+    <article class="press-release__article">
+      <header class="press-release__header">
+        <div class="press-release__for-immediate">FOR IMMEDIATE RELEASE</div>
+        <h1 class="press-release__title">{h1}</h1>
+        <div class="press-release__dateline">
+          <span class="press-release__location">{location}</span>
+          <span class="press-release__separator">—</span>
+          <time datetime={publishDate}>{formattedDate}</time>
+        </div>
+      </header>
+      
+      <div class="press-release__body">
+        <slot />
+      </div>
+      
+      <section class="press-release__about">
+        <h2 class="press-release__about-title">About SDF Clothing</h2>
+        <p class="press-release__about-text">
+          SDF Clothing is a leading clothing manufacturer in Bangladesh since 1998, serving fashion brands across 40+ countries including USA, UK, EU, Australia, and 16 featured markets. With 50,000+ pieces monthly capacity, 13 international certifications, and commitment to quality, ethics, and sustainability, SDF Clothing provides comprehensive manufacturing services from fabric sourcing to finished garments.
+        </p>
+        <p class="press-release__about-text">
+          For media inquiries, please <a href="/contact">contact us</a>.
+        </p>
+      </section>
+    </article>
+    
+    <CTABlock />
+  </main>
+</BaseLayout>
+
+<style>
+  .press-release {
+    color: var(--color-text);
+  }
+
+  .press-release__article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+  }
+  
+  .press-release__header {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-hairline);
+  }
+  
+  .press-release__for-immediate {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+  }
+  
+  .press-release__title {
+    font-size: var(--fs-3xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .press-release__title {
+      font-size: var(--fs-2xl);
+    }
+  }
+  
+  .press-release__dateline {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+  }
+  
+  .press-release__separator {
+    color: var(--color-text-subtle);
+  }
+  
+  .press-release__body :global(h2) {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    margin-top: var(--space-10);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.02em;
+  }
+  
+  .press-release__body :global(h3) {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+  
+  .press-release__body :global(p) {
+    font-size: var(--fs-base);
+    line-height: 1.8;
+    margin-bottom: var(--space-5);
+  }
+  
+  .press-release__body :global(ul),
+  .press-release__body :global(ol) {
+    margin-bottom: var(--space-5);
+    padding-left: var(--space-6);
+    line-height: 1.8;
+  }
+  
+  .press-release__body :global(li) {
+    margin-bottom: var(--space-2);
+  }
+  
+  .press-release__about {
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: var(--border-hairline);
+  }
+  
+  .press-release__about-title {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+  
+  .press-release__about-text {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+  
+  .press-release__about-text a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  
+  .press-release__about-text a:hover {
+    text-decoration: underline;
+  }
+</style>

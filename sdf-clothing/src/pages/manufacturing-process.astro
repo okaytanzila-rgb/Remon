@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'manufacturing-process');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "42-67", label: "DAY TIMELINE", showPulse: true },
+  { value: 8, suffix: " STAGES", label: "PRODUCTION CYCLE" },
+  { value: 100, suffix: "%", label: "VERTICAL INTEGRATION" },
+  { value: 98, suffix: "%", label: "ON-TIME DELIVERY" },
+];
+
+const breadcrumbs = [
+  { label: "Manufacturing Process" }
+];
+
+const relatedPages = [
+  { href: "/quality-control", title: "Quality Control", excerpt: "AQL 2.5 inspection standards" },
+  { href: "/garments-factory", title: "Garments Factory", excerpt: "Production facility overview" },
+  { href: "/tech-pack-support", title: "Tech Pack Support", excerpt: "Design and technical specifications" },
+];
+---
+
+<MoneyPageLayout
+  title="Clothing Manufacturing Process | 42-67 Day Timeline | SDF"
+  metaDescription={entry.data.metaDescription || "Complete clothing manufacturing process in 42-67 days. 8-stage production cycle, vertical integration, from fabric to finish."}
+  canonical="https://sdfltd.com/manufacturing-process"
+  pageType="money"
+  primaryKeyword="manufacturing process"
+  h1="Manufacturing Process"
+  subtitle="42-67 day production timeline. 8-stage cycle from design to delivery with full vertical integration."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

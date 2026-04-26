@@ -1,0 +1,58 @@
+---
+import { FEATURED_MARKETS } from '../utils/company';
+---
+
+<div class="country-strip">
+  <div class="country-scroll">
+    {FEATURED_MARKETS.map((market, index) => (
+      <>
+        <span class="country-code" title={market.name}>{market.code}</span>
+        {index < FEATURED_MARKETS.length - 1 && <span class="country-separator"> · </span>}
+      </>
+    ))}
+  </div>
+</div>
+
+<style>
+  .country-strip {
+    background: var(--color-bg-elevated);
+    padding: var(--space-4) 0;
+    border-top: var(--border-hairline);
+    border-bottom: var(--border-hairline);
+    overflow: hidden;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+
+  .country-scroll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    white-space: nowrap;
+  }
+
+  .country-code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .country-separator {
+    color: var(--color-text-subtle);
+    padding: 0 var(--space-3);
+  }
+
+  @media (max-width: 768px) {
+    .country-scroll {
+      animation: scroll 20s linear infinite;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  }
+</style>

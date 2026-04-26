@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'garments-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "10M+", label: "GARMENTS PRODUCED", showPulse: true },
+  { value: 50000, suffix: "+", label: "MONTHLY CAPACITY" },
+  { value: 53, suffix: "+", label: "COUNTRIES SERVED" },
+  { value: 96, suffix: "%", label: "CLIENT RETENTION" },
+];
+
+const breadcrumbs = [
+  { label: "Garments Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/clothing-manufacturers", title: "Clothing Manufacturers", excerpt: "Comprehensive apparel manufacturing services" },
+  { href: "/garments-factory", title: "Garments Factory", excerpt: "State-of-the-art production facility in Bangladesh" },
+  { href: "/bulk-clothing-manufacturers", title: "Bulk Manufacturing", excerpt: "High-volume production capacity for large orders" },
+];
+---
+
+<MoneyPageLayout
+  title="Garments Manufacturers Bangladesh | SDF Clothing Ltd."
+  metaDescription={entry.data.metaDescription || "Leading garments manufacturer in Bangladesh since 1998. 50,000+ pieces monthly, ISO certified, serving 53+ countries worldwide."}
+  canonical="https://sdfltd.com/garments-manufacturers"
+  pageType="money"
+  primaryKeyword="garments manufacturers"
+  h1="Garments Manufacturers"
+  subtitle="Bangladesh garments manufacturer with 25+ years experience. Knit, woven, denim production for global brands."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'clothing-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "10M+", label: "PIECES DELIVERED", showPulse: true },
+  { value: 50000, suffix: "+", label: "MONTHLY CAPACITY" },
+  { value: 53, suffix: "+", label: "COUNTRIES SERVED" },
+  { value: 94, suffix: "%", label: "REORDER RATE" },
+];
+
+const breadcrumbs = [
+  { label: "Clothing Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/private-label-clothing-manufacturers", title: "Private Label Manufacturing", excerpt: "Complete design development and custom branding for fashion brands" },
+  { href: "/oem-clothing-manufacturers", title: "OEM Manufacturing", excerpt: "Execute your designs with precision at scale" },
+  { href: "/low-moq-clothing-manufacturers", title: "Low MOQ Manufacturing", excerpt: "Start with 300 pieces per style — flexible for startups" },
+];
+---
+
+<MoneyPageLayout
+  title="Clothing Manufacturers Bangladesh | SDF Clothing Since 1998"
+  metaDescription={entry.data.metaDescription || "Bangladesh clothing manufacturer serving global fashion brands. 50,000+ pieces monthly, GOTS certified, low MOQ from 300 pieces."}
+  canonical="https://sdfltd.com/clothing-manufacturers"
+  pageType="money"
+  primaryKeyword="clothing manufacturers"
+  h1="Clothing Manufacturers"
+  subtitle="Bangladesh-based manufacturer serving fashion brands across 40+ countries. Knit, woven, accessories. Private label and OEM."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

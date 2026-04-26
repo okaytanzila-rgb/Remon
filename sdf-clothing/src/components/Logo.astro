@@ -1,0 +1,33 @@
+---
+const href = Astro.props.href || '/';
+const width = Astro.props.width || 120;
+const height = Astro.props.height || 32;
+const isFooter = Astro.props.isFooter || false;
+---
+
+<a href={href} class="header__logo" aria-label="SDF Clothing — Home">
+  <img src="/images/logo.webp" alt="SDF Clothing" width={isFooter ? 100 : width} height={isFooter ? 24 : height} class="header__logo-img" />
+</a>
+
+<style>
+  .header__logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .header__logo-img {
+    height: 32px;
+    width: auto;
+    max-width: 120px;
+    display: block;
+    object-fit: contain;
+  }
+
+  @media (max-width: 768px) {
+    .header__logo-img {
+      height: 28px;
+      max-width: 100px;
+    }
+  }
+</style>

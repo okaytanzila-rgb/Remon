@@ -1,0 +1,37 @@
+---
+import { getEntry } from 'astro:content';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+
+const entry = await getEntry('pages', 'case-studies/gots-organic-cotton-hoodies');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Case Studies', href: '/case-studies' },
+  { label: entry.data.title.replace('Case Study: ', '') }
+];
+
+const relatedPages = [
+  { href: '/sustainable-clothing-manufacturers', title: 'Sustainable Clothing Manufacturers', excerpt: 'GOTS organic cotton, GRS recycled polyester, and eco-friendly production' },
+  { href: '/certifications', title: 'Certifications', excerpt: 'GOTS, GRS, OEKO-TEX, ISO 9001, ISO 14001, and more' },
+  { href: '/case-studies/womens-knitwear-range', title: 'Women\'s Knitwear Range', excerpt: '12-style range for UK brand with tech pack development' }
+];
+---
+
+<CaseStudyLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical={`https://sdfltd.com/case-studies/${entry.slug.replace('case-studies/', '')}`}
+  h1={entry.data.title}
+  category={entry.data.category || 'Case Study'}
+  units={entry.data.units || 0}
+  moq={entry.data.moq || 300}
+  leadTime={entry.data.leadTime || 45}
+  certifications={entry.data.certifications || []}
+  client={entry.data.client || 'Client'}
+  publishDate={entry.data.publishDate?.toISOString() || '2026-04-26'}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</CaseStudyLayout>

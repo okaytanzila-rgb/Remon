@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'textile-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "500+", label: "FABRIC OPTIONS", showPulse: true },
+  { value: 100, suffix: "%", label: "IN-HOUSE KNITTING" },
+  { value: 30, suffix: " DAYS", label: "FABRIC LEAD TIME" },
+  { value: 98, suffix: "%", label: "COLOR CONSISTENCY" },
+];
+
+const breadcrumbs = [
+  { label: "Textile Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/fabric-capabilities", title: "Fabric Capabilities", excerpt: "Complete fabric sourcing and development" },
+  { href: "/clothing-manufacturers", title: "Clothing Manufacturing", excerpt: "End-to-end apparel production" },
+  { href: "/sustainable-clothing-manufacturers", title: "Sustainable Textiles", excerpt: "Organic and recycled fabric options" },
+];
+---
+
+<MoneyPageLayout
+  title="Textile Manufacturers Bangladesh | SDF Clothing Ltd."
+  metaDescription={entry.data.metaDescription || "Textile manufacturer with 500+ fabric options. In-house knitting, 30-day lead time, serving global apparel brands since 1998."}
+  canonical="https://sdfltd.com/textile-manufacturers"
+  pageType="money"
+  primaryKeyword="textile manufacturers"
+  h1="Textile Manufacturers"
+  subtitle="In-house textile manufacturing. 500+ fabric options, custom development, sustainable materials."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

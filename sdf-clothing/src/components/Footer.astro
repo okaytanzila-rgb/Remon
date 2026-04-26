@@ -1,0 +1,197 @@
+---
+import { LEGAL_NAME, SHORT_NAME, copyrightString } from '../utils/company';
+import Logo from './Logo.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-column footer-column--company">
+        <Logo isFooter={true} />
+        <address class="footer__address">
+          House 125, Road 01<br/>
+          Baridhara DOHS<br/>
+          Dhaka-1212, Bangladesh
+        </address>
+        <nav>
+          <a href="/about">About</a>
+        </nav>
+      </div>
+
+      <details class="footer-column" open>
+        <summary>Services</summary>
+        <nav>
+          <a href="/clothing-manufacturers">Clothing Manufacturers</a>
+          <a href="/private-label-clothing-manufacturers">Private Label</a>
+          <a href="/oem-clothing-manufacturers">OEM</a>
+          <a href="/low-moq-clothing-manufacturers">Low MOQ</a>
+        </nav>
+      </details>
+
+      <details class="footer-column" open>
+        <summary>Capabilities</summary>
+        <nav>
+          <a href="/manufacturing-process">Manufacturing Process</a>
+          <a href="/quality-control">Quality Control</a>
+          <a href="/certifications">Certifications</a>
+          <a href="/export-markets">Export Markets</a>
+        </nav>
+      </details>
+
+      <details class="footer-column" open>
+        <summary>Briefing</summary>
+        <nav>
+          <a href="/journal">Journal Entries</a>
+          <a href="/journal/moq-explained-fashion-startups">MOQ Guide</a>
+        </nav>
+      </details>
+
+      <details class="footer-column" open>
+        <summary>Connect</summary>
+        <nav>
+          <a href="/contact">Contact</a>
+          <WhatsAppButton variant="footer-link" />
+        </nav>
+      </details>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{copyrightString()}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: var(--space-16) var(--gutter) var(--space-8);
+    background: var(--color-bg-elevated);
+    border-top: var(--border-hairline);
+    margin-top: var(--space-20);
+  }
+
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-8);
+  }
+
+  .footer-column--company .header__logo-img {
+    height: 24px;
+    width: auto;
+    margin-bottom: var(--space-4);
+    display: block;
+  }
+
+  .footer__address {
+    font-style: normal;
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-column summary {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer-column summary::after {
+    content: '+';
+    color: var(--color-accent);
+    transition: transform var(--transition-base);
+  }
+
+  .footer-column[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .footer-column nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .footer-column a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--fs-sm);
+    transition: color var(--transition-base);
+  }
+
+  .footer-column a:hover {
+    color: var(--color-text);
+  }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: var(--space-12) auto 0;
+    padding-top: var(--space-6);
+    border-top: var(--border-hairline);
+    text-align: center;
+  }
+
+  .footer-bottom p {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-text-subtle);
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  .footer-column summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .footer-column {
+      border-bottom: var(--border-hairline);
+      padding-bottom: var(--space-4);
+    }
+
+    .footer-column--company {
+      border-bottom: var(--border-hairline);
+    }
+
+    .footer-column[open] {
+      padding-bottom: var(--space-4);
+    }
+  }
+</style>
+
+<script>
+  // Remove 'open' attribute on mobile, add it on desktop
+  const footerColumns = document.querySelectorAll('.footer-column');
+  
+  const updateFooterColumns = () => {
+    const isMobile = window.innerWidth <= 768;
+    footerColumns.forEach(column => {
+      if (isMobile) {
+        column.removeAttribute('open');
+      } else {
+        column.setAttribute('open', '');
+      }
+    });
+  };
+  
+  updateFooterColumns();
+  window.addEventListener('resize', updateFooterColumns);
+</script>

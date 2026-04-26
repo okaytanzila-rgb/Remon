@@ -1,0 +1,72 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const stages = [
+  { name: 'Fabric Inspection', y: 30 },
+  { name: 'Inline Cut', y: 80 },
+  { name: 'Inline Sew', y: 130 },
+  { name: 'Mid-line', y: 180 },
+  { name: 'Pre-final', y: 230 },
+  { name: 'Final AQL 2.5', y: 280 }
+];
+---
+
+<svg 
+  class={`quality-flow ${className}`}
+  viewBox="0 0 300 350" 
+  fill="none" 
+  xmlns="http://www.w3.org/2000/svg"
+  aria-label="Quality control flow: Fabric Inspection → Inline Cut → Inline Sew → Mid-line → Pre-final → Final AQL 2.5"
+  role="img"
+>
+  <text x="150" y="25" text-anchor="middle" fill="currentColor" font-size="12" font-family="var(--font-mono)" font-weight="600">
+    QUALITY CONTROL FLOW
+  </text>
+  
+  <g transform="translate(50, 40)">
+    {stages.map((stage, i) => (
+      <g class="qc-stage">
+        <rect x="0" y={stage.y} width="200" height="35" rx="4" fill="currentColor" opacity="0.1"/>
+        <rect x="0" y={stage.y} width="200" height="35" rx="4" fill="currentColor" opacity="0.05"/>
+        <text x="100" y={stage.y + 22} text-anchor="middle" fill="currentColor" font-size="11" font-family="var(--font-mono)" font-weight="600">
+          {stage.name}
+        </text>
+        {i < stages.length - 1 && (
+          <path d={`M100 ${stage.y + 35} L100 ${stages[i + 1].y}`} stroke="currentColor" stroke-width="2" opacity="0.3" marker-end="url(#arrow)"/>
+        )}
+      </g>
+    ))}
+  </g>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="currentColor" opacity="0.3"/>
+    </marker>
+  </defs>
+</svg>
+
+<style>
+  .quality-flow {
+    width: 100%;
+    max-width: 300px;
+    color: var(--color-accent);
+  }
+
+  .qc-stage {
+    transition: opacity 0.3s ease;
+  }
+
+  .qc-stage:hover {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qc-stage {
+      transition: none;
+    }
+  }
+</style>

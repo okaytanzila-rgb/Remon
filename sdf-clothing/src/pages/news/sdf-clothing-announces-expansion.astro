@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content';
+import PressReleaseLayout from '../../layouts/PressReleaseLayout.astro';
+
+const entry = await getEntry('pages', 'news/sdf-clothing-announces-expansion');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'News', href: '/news' },
+  { label: entry.data.title }
+];
+---
+
+<PressReleaseLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical={`https://sdfltd.com/news/${entry.slug.replace('news/', '')}`}
+  h1={entry.data.title}
+  publishDate={entry.data.publishDate?.toISOString() || '2026-04-19'}
+  location={entry.data.location || 'DHAKA, Bangladesh'}
+  breadcrumbs={breadcrumbs}
+>
+  <Content />
+</PressReleaseLayout>

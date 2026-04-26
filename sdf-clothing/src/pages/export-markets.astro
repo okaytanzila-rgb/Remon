@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'export-markets');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "53", label: "COUNTRIES SERVED", showPulse: true },
+  { value: 6, suffix: " CONTINENTS", label: "GLOBAL REACH" },
+  { value: 25, suffix: "+", label: "YEARS EXPORTING" },
+  { value: 100, suffix: "%", label: "EXPORT COMPLIANT" },
+];
+
+const breadcrumbs = [
+  { label: "Export Markets" }
+];
+
+const relatedPages = [
+  { href: "/shipping-logistics", title: "Shipping & Logistics", excerpt: "FOB Chittagong and global delivery" },
+  { href: "/payment-terms", title: "Payment Terms", excerpt: "Flexible international payment options" },
+  { href: "/certifications", title: "Certifications", excerpt: "Global market compliance" },
+];
+---
+
+<MoneyPageLayout
+  title="Export Markets | 16 Countries | USA UK EU Australia | SDF"
+  metaDescription={entry.data.metaDescription || "Exporting to 53+ countries across 6 continents. USA, UK, EU, Australia. 25+ years of international trade experience."}
+  canonical="https://sdfltd.com/export-markets"
+  pageType="money"
+  primaryKeyword="export markets"
+  h1="Export Markets"
+  subtitle="Serving 53+ countries across 6 continents. USA, UK, EU, Australia, and beyond with full export compliance."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

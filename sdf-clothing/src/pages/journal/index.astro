@@ -1,0 +1,294 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('pages');
+const journalEntries = allEntries
+  .filter(entry => entry.id.startsWith('journal/'))
+  .sort((a, b) => {
+    const dateA = a.data.publishDate ? new Date(a.data.publishDate).getTime() : 0;
+    const dateB = b.data.publishDate ? new Date(b.data.publishDate).getTime() : 0;
+    return dateB - dateA;
+  });
+
+const categories = ['All', 'Guide', 'Compliance', 'Sustainability', 'Process', 'Reference', 'Case'];
+
+const title = 'Briefing | SDF Clothing Journal';
+const metaDescription = 'SDF Clothing Briefing: guides on MOQ, lead times, quality control, sustainable materials, and clothing manufacturing best practices for fashion brands.';
+const canonical = 'https://sdfltd.com/journal';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      "url": canonical,
+      "name": title,
+      "description": metaDescription,
+      "isPartOf": { "@id": "https://sdfltd.com/#website" },
+      "about": { "@id": "https://sdfltd.com/#organization" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "CollectionPage",
+      "name": title,
+      "description": metaDescription,
+      "url": canonical
+    }
+  ]
+};
+---
+
+<BaseLayout 
+  title={title}
+  metaDescription={metaDescription}
+  canonicalURL={canonical}
+  schema={schema}
+>
+  <main class="journal-index">
+    <section class="journal-index__hero">
+      <h1 class="journal-index__h1">Briefing</h1>
+      <p class="journal-index__subtitle">Guides on MOQ, lead times, quality control, sustainable materials, and clothing manufacturing best practices for fashion brands.</p>
+    </section>
+    
+    <section class="journal-index__filters">
+      <div class="journal-filters">
+        {categories.map(category => (
+          <button 
+            class={`journal-filters__button ${category === 'All' ? 'journal-filters__button--active' : ''}`}
+            data-filter={category === 'All' ? 'all' : category.toLowerCase()}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+    </section>
+    
+    <section class="journal-index__grid">
+      {journalEntries.map(entry => {
+        const publishDate = entry.data.publishDate ? new Date(entry.data.publishDate).toLocaleDateString('en-US', { 
+          year: 'numeric', month: 'long', day: 'numeric' 
+        }) : '2026-04-26';
+        
+        const readingTime = Math.ceil((entry.body?.length || 5000) / 1000);
+        
+        const category = entry.data.category || 'Guide';
+        
+        return (
+          <article 
+            class="journal-card"
+            data-category={category.toLowerCase()}
+          >
+            <div class="journal-card__category">{category}</div>
+            <h2 class="journal-card__title">
+              <a href={`/journal/${entry.slug.replace('journal/', '')}`}>
+                {entry.data.title}
+              </a>
+            </h2>
+            <p class="journal-card__excerpt">{entry.data.metaDescription || entry.data.excerpt || 'Read more...'}</p>
+            <div class="journal-card__meta">
+              <time>{publishDate}</time>
+              <span class="journal-card__separator">·</span>
+              <span>{readingTime} min read</span>
+            </div>
+            <a href={`/journal/${entry.slug.replace('journal/', '')}`} class="journal-card__link">
+              Read article →
+            </a>
+          </article>
+        );
+      })}
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  const filterButtons = document.querySelectorAll('.journal-filters__button');
+  const cards = document.querySelectorAll('.journal-card');
+  
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      
+      filterButtons.forEach(btn => btn.classList.remove('journal-filters__button--active'));
+      button.classList.add('journal-filters__button--active');
+      
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.classList.remove('journal-card--hidden');
+        } else {
+          card.classList.add('journal-card--hidden');
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .journal-index {
+    color: var(--color-text);
+  }
+
+  .journal-index__hero {
+    text-align: center;
+    padding: var(--space-16) var(--gutter) var(--space-12);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .journal-index__h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 1279px) {
+    .journal-index__h1 {
+      font-size: var(--fs-3xl);
+    }
+  }
+
+  .journal-index__subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .journal-index__filters {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-8);
+  }
+
+  .journal-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+
+  .journal-filters__button {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: border-color var(--transition-base), background var(--transition-base);
+  }
+
+  .journal-filters__button:hover {
+    border-color: var(--color-accent);
+  }
+
+  .journal-filters__button--active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .journal-index__grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-16);
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 640px) {
+    .journal-index__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .journal-index__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .journal-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color var(--transition-base);
+  }
+
+  .journal-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .journal-card--hidden {
+    display: none;
+  }
+
+  .journal-card__category {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .journal-card__title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .journal-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--transition-base);
+  }
+
+  .journal-card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .journal-card__excerpt {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    flex-grow: 1;
+  }
+
+  .journal-card__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .journal-card__separator {
+    color: var(--color-text-subtle);
+  }
+
+  .journal-card__link {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color var(--transition-base);
+  }
+
+  .journal-card__link:hover {
+    color: #eab308;
+  }
+</style>

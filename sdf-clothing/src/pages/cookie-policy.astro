@@ -1,0 +1,23 @@
+---
+import { getEntry } from 'astro:content';
+import LegalPageLayout from '../layouts/LegalPageLayout.astro';
+
+const entry = await getEntry('pages', 'cookie-policy');
+const { Content } = await entry.render();
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Cookie Policy' }
+];
+---
+
+<LegalPageLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical="https://sdfltd.com/cookie-policy"
+  h1="Cookie Policy"
+  lastUpdated="2026-04-19"
+  breadcrumbs={breadcrumbs}
+>
+  <Content />
+</LegalPageLayout>

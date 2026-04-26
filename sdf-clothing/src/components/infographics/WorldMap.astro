@@ -1,0 +1,81 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const markets = [
+  { name: 'USA', x: 150, y: 120 },
+  { name: 'Canada', x: 130, y: 80 },
+  { name: 'UK', x: 420, y: 90 },
+  { name: 'Germany', x: 460, y: 100 },
+  { name: 'France', x: 450, y: 120 },
+  { name: 'Italy', x: 470, y: 130 },
+  { name: 'Netherlands', x: 440, y: 95 },
+  { name: 'Sweden', x: 460, y: 70 },
+  { name: 'Australia', x: 800, y: 180 },
+  { name: 'Japan', x: 820, y: 100 },
+  { name: 'South Korea', x: 800, y: 110 },
+  { name: 'Singapore', x: 750, y: 150 },
+  { name: 'UAE', x: 550, y: 130 },
+  { name: 'Brazil', x: 280, y: 180 },
+  { name: 'South Africa', x: 500, y: 200 },
+  { name: 'India', x: 650, y: 130 }
+];
+---
+
+<svg 
+  class={`world-map ${className}`}
+  viewBox="0 0 1000 250" 
+  fill="none" 
+  xmlns="http://www.w3.org/2000/svg"
+  aria-label="SDF Clothing featured markets across 16 countries worldwide"
+  role="img"
+>
+  <text x="500" y="30" text-anchor="middle" fill="currentColor" font-size="14" font-family="var(--font-mono)" font-weight="600">
+    16 FEATURED MARKETS WORLDWIDE
+  </text>
+  
+  <g transform="translate(50, 50)">
+    <path d="M100 50 Q200 30 300 50 T500 50 T700 50 T900 50" stroke="currentColor" stroke-width="1" fill="none" opacity="0.1"/>
+    <path d="M100 100 Q200 80 300 100 T500 100 T700 100 T900 100" stroke="currentColor" stroke-width="1" fill="none" opacity="0.1"/>
+    <path d="M100 150 Q200 130 300 150 T500 150 T700 150 T900 150" stroke="currentColor" stroke-width="1" fill="none" opacity="0.1"/>
+    
+    {markets.map((market, i) => (
+      <g class="market-dot" data-market={market.name}>
+        <circle cx={market.x} cy={market.y} r="6" fill="currentColor" opacity="0.6">
+          <animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite" begin={i * 0.1 + 's'}/>
+          <animate attributeName="opacity" values="0.6;0.3;0.6" dur="2s" repeatCount="indefinite" begin={i * 0.1 + 's'}/>
+        </circle>
+        <circle cx={market.x} cy={market.y} r="3" fill="currentColor"/>
+        <text x={market.x} y={market.y - 12} text-anchor="middle" fill="currentColor" font-size="8" font-family="var(--font-mono)" opacity="0.8">
+          {market.name}
+        </text>
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style>
+  .world-map {
+    width: 100%;
+    max-width: 1000px;
+    color: var(--color-accent);
+  }
+
+  .market-dot {
+    cursor: pointer;
+  }
+
+  .market-dot:hover circle {
+    fill: var(--color-accent);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .market-dot circle {
+      animation: none;
+    }
+  }
+</style>

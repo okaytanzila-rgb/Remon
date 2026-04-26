@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+
+const entry = await getEntry('pages', 'oem-clothing-manufacturers');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: "100%", label: "DESIGN FIDELITY", showPulse: true },
+  { value: 50000, suffix: "+", label: "MONTHLY CAPACITY" },
+  { value: 42, suffix: " DAYS", label: "PRODUCTION LEAD TIME" },
+  { value: 99, suffix: "%", label: "SPEC ACCURACY" },
+];
+
+const breadcrumbs = [
+  { label: "OEM Clothing Manufacturers" }
+];
+
+const relatedPages = [
+  { href: "/private-label-clothing-manufacturers", title: "Private Label", excerpt: "Full design development and branding services" },
+  { href: "/clothing-manufacturers", title: "Clothing Manufacturing", excerpt: "Complete production services" },
+  { href: "/tech-pack-support", title: "Tech Pack Support", excerpt: "Professional technical design assistance" },
+];
+---
+
+<MoneyPageLayout
+  title="OEM Clothing Manufacturer Bangladesh | Your Designs, Our Craft"
+  metaDescription={entry.data.metaDescription || "OEM clothing manufacturer executing your designs with precision. 50,000+ monthly capacity, 42-day lead time, serving global brands."}
+  canonical="https://sdfltd.com/oem-clothing-manufacturers"
+  pageType="money"
+  primaryKeyword="OEM clothing manufacturers"
+  h1="OEM Clothing Manufacturers"
+  subtitle="Your designs, manufactured to spec. We execute your vision with precision at scale."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>

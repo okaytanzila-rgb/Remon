@@ -1,0 +1,41 @@
+---
+import { getEntry } from 'astro:content';
+import MoneyPageLayout from '../layouts/MoneyPageLayout.astro';
+import { yearsPlus } from '../utils/company';
+
+const entry = await getEntry('pages', 'about');
+const { Content } = await entry.render();
+
+const heroStats = [
+  { displayValue: '1998', label: 'Founded' },
+  { displayValue: yearsPlus(), label: 'Years Experience' },
+  { displayValue: '10M+', label: 'Pieces Produced' },
+  { displayValue: '13', label: 'Certifications' }
+];
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About' }
+];
+
+const relatedPages = [
+  { href: '/certifications', title: 'Certifications', excerpt: 'GOTS, GRS, OEKO-TEX, ISO 9001, ISO 14001, and more' },
+  { href: '/manufacturing-process', title: 'Manufacturing Process', excerpt: 'From sample development to final shipment' },
+  { href: '/export-markets', title: 'Export Markets', excerpt: 'Serving 40+ countries including USA, UK, EU, Australia' }
+];
+---
+
+<MoneyPageLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  canonical="https://sdfltd.com/about"
+  pageType="about"
+  primaryKeyword="about SDF Clothing"
+  h1="About SDF Clothing"
+  subtitle="Clothing manufacturers in Bangladesh since 1998. 50,000+ pieces monthly capacity, 13 certifications, serving 40+ countries worldwide."
+  heroStats={heroStats}
+  breadcrumbs={breadcrumbs}
+  relatedPages={relatedPages}
+>
+  <Content />
+</MoneyPageLayout>
